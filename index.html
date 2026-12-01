@@ -45,8 +45,9 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
   -webkit-backdrop-filter:blur(4px) saturate(.85);backdrop-filter:blur(4px) saturate(.85);
   box-shadow:inset 0 0 0 .6px rgba(255,255,255,.5)}
 .flap{z-index:6;transform-origin:50% 0;
-  background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.14));
-  -webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px)}
+  background:linear-gradient(180deg,rgba(252,252,248,.55),rgba(250,250,246,.38))}
+.fshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,50,38,.04),rgba(40,50,38,.38));opacity:0}
+.fcast{position:absolute;left:10%;right:10%;top:0;height:46%;opacity:0;background:radial-gradient(60% 100% at 50% 0,rgba(30,38,28,.28),transparent 70%)}
 .part svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 
 .seal{position:absolute;z-index:7;width:17%;height:auto;display:block;pointer-events:none;-webkit-user-select:none;user-select:none}
@@ -100,12 +101,12 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
   <div class="world" id="world">
     <div class="stage" id="stage">
       <div class="part back env"></div>
-      <div class="part flap env" id="flap"><svg id="flapSvg" aria-hidden="true"></svg></div>
+      <div class="part flap env" id="flap"><div class="fshade" id="fshade"></div><svg id="flapSvg" aria-hidden="true"></svg></div>
       <div class="card" id="card">
         <div class="half bot"><div class="face inside"></div></div>
         <div class="half top" id="top"><div class="face inside"><div class="shade"></div></div><div class="face cover"><div class="shade"></div></div></div>
       </div>
-      <div class="part body env"><svg id="bodySvg" aria-hidden="true"></svg></div>
+      <div class="part body env"><svg id="bodySvg" aria-hidden="true"></svg><div class="fcast" id="fcast"></div></div>
       <img class="seal sealT" id="sealT" src="seal.png" alt="" draggable="false"><img class="seal sealB env" id="sealB" src="seal.png" alt="" draggable="false">
     </div>
   </div>
@@ -150,7 +151,7 @@ function draw(){
   flap.style.height=fh+'px';
   flap.style.clipPath='polygon('+[[0,0],[W,0],...arc].map(p=>p[0].toFixed(2)+'px '+p[1].toFixed(2)+'px').join(',')+')';
   const P='M0 0 L'+W+' 0 L'+R.join(' ')+' A'+r+' '+r+' 0 0 1 '+L.join(' ')+' Z',ns='vector-effect="non-scaling-stroke"';
-  $('#flapSvg').innerHTML=`<path d="${P}" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="1.3" ${ns}/><path d="${P}" fill="none" stroke="rgba(60,70,55,.12)" stroke-width="1" ${ns} transform="translate(0 .4)"/>`;
+  $('#flapSvg').innerHTML=`<path d="${P}" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="1.3" ${ns}/><path d="${P}" fill="none" stroke="rgba(55,65,50,.22)" stroke-width="1" ${ns} transform="translate(0 .5)"/>`;
   const sw=W*.17,sx=W/2-sw/2,sy=fh-r*.45-sw/2;
   for(const el of [sealT,sealB]){el.style.left=sx+'px';el.style.top=sy+'px'}
   sealT.style.transformOrigin=`${sw/2}px ${-sy}px`;   // stessa cerniera del lembo
@@ -189,7 +190,7 @@ async function open(){
   if(state!=='closed')return;state='busy';
   view.setAttribute('aria-label','Invito aperto');view.removeAttribute('tabindex');
   hint.classList.add('gone');
-  const k=reduce?.3:1,end=shotEnd();
+  const k=(reduce?.3:1)*(+new URLSearchParams(location.search).get('slow')||1),end=shotEnd();
   // zoom out continuo per tutta la sequenza
   const camDone=anim(world,[{transform:cam(shotStart())},{transform:cam(end)}],{duration:6400*k,delay:150*k,easing:'cubic-bezier(.35,0,.2,1)'});
   // la ceralacca si spezza: metà resta sul lembo, metà sulla busta
@@ -198,6 +199,8 @@ async function open(){
   await wait(220*k);
   anim(sealT,[{transform:'perspective(900px) rotateX(0deg)'},{transform:'perspective(900px) rotateX(180deg)'}],{duration:1050*k,easing:'cubic-bezier(.45,.05,.35,1)'});
   // 1. si apre il lembo
+  $('#fshade').animate([{opacity:0},{opacity:1,offset:.45},{opacity:.35}],{duration:1050*k,easing:'ease-in-out',fill:'forwards'});
+  $('#fcast').animate([{opacity:0},{opacity:1,offset:.4},{opacity:0,offset:.75}],{duration:1050*k,easing:'ease-in-out'});
   const fl=anim(flap,[{transform:'perspective(900px) rotateX(0deg)'},{transform:'perspective(900px) rotateX(180deg)'}],{duration:1050*k,easing:'cubic-bezier(.45,.05,.35,1)'});
   await wait(520*k);flap.style.zIndex=2;sealT.style.zIndex=2;body.style.clipPath=holeClip;await fl;
   // 2. la busta si sfila da sotto, il cartoncino resta fermo
@@ -219,7 +222,7 @@ async function open(){
 }
 function reset(){
   [world,flap,top,sealT,...envParts].forEach(el=>{el.getAnimations().forEach(a=>a.cancel());el.style.transform='';el.style.opacity='';el.style.zIndex='';el.style.scale=''});
-  sealT.style.clipPath='';sealB.style.clipPath='';sealB.style.visibility='';
+  sealT.style.clipPath='';sealB.style.clipPath='';sealB.style.visibility='';$('#fshade').getAnimations().forEach(a=>a.cancel());
   card.classList.remove('open');replay.classList.remove('on');hint.classList.remove('gone');
   view.setAttribute('tabindex','0');view.setAttribute('aria-label','Apri la busta');
   state='closed';draw();
