@@ -90,6 +90,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
 .hint{z-index:10;position:fixed;left:0;right:0;top:62%;margin:0;text-align:center;pointer-events:none;
   font:italic 400 clamp(28px,7.6vw,36px)/1.15 var(--serif);letter-spacing:.03em;color:#3b4639;opacity:.85;transition:opacity .5s}
 .hint.gone{opacity:0}
+.std{position:fixed;z-index:10;left:0;right:0;margin:0;text-align:center;translate:0 -100%;font:italic 300 clamp(34px,9.6vw,54px)/1.05 var(--serif);letter-spacing:.01em;color:#e9eee2;opacity:0;pointer-events:none;transition:opacity 1.6s ease}
+.std.on{opacity:1}
 .actions{position:fixed;z-index:10;left:0;right:0;bottom:max(8px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:clamp(18px,6vw,40px);opacity:0;pointer-events:none;transition:opacity .8s}
 .actions.on{opacity:1;pointer-events:auto}
 .act{min-height:56px;padding:6px 14px;border:0;background:none;color:var(--ink);font:italic 400 clamp(28px,7.6vw,36px) var(--serif);letter-spacing:.03em;cursor:pointer;opacity:.82}
@@ -103,7 +105,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
 @keyframes lin{from{opacity:0;transform:translateY(8px)}}
 @keyframes dot{0%,15%{opacity:0}40%,75%{opacity:1}100%{opacity:0}}
 .loader.done{opacity:0;pointer-events:none}
-.still .loader{display:none}.still .hint,.still .actions{display:none}.still .ln,.still-reset .ln{transition:none}
+.still .loader{display:none}.still .hint,.still .actions{display:none}.still .std{transition:none}.still .ln,.still-reset .ln{transition:none}
 @media (prefers-reduced-motion:reduce){.loader p,.loader i{animation:none;opacity:1}}
 </style>
 </head>
@@ -124,6 +126,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
   </div>
 </div>
 <div class="fx grain" aria-hidden="true"></div>
+<h1 class="std" id="std">Save the date</h1>
 <p class="hint" id="hint">Apri la busta</p>
 <div class="actions" id="actions"><button class="act" id="replay">Rivedi</button><button class="act" id="dl">Scarica</button></div>
 
@@ -136,7 +139,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
     </div>
     <div class="grp dn">
       <span class="ln l4">Sabato 17 Luglio 2027</span>
-      <span class="ln l5">tra le colline del Chianti</span>
+      <span class="ln l5">tra le colline del Chianti.</span>
     </div>
   </div>
 </template>
@@ -195,11 +198,16 @@ function shotStart(){ // busta a tutto schermo, anche tagliata
   return {s:Math.max(innerWidth/W,innerHeight/H)*1.04,x:0,y:H*.06};
 }
 function shotFit(){const W=stage.offsetWidth,H=stage.offsetHeight;return {s:Math.min(innerWidth*.84/W,innerHeight*.84/H),x:0,y:0}}
-function shotEnd(){ // biglietto aperto intero
-  const H=stage.offsetHeight,cw=card.offsetWidth,ch=card.offsetHeight;
-  const s=Math.min((innerHeight*.80)/(2*ch),Math.min(innerWidth*.9,620)/cw);
-  return {s,x:0,y:-H/2+card.offsetTop+(still?0:innerHeight*.035/s)};
+function endLayout(){
+  const vh=innerHeight,ch=card.offsetHeight,cw=card.offsetWidth,T=vh*.15,B=still?vh*.05:vh*.11,av=vh-T-B;
+  const s=Math.min(av*.96/(2*ch),Math.min(innerWidth*.9,620)/cw);
+  return {s,cy:T+av/2,top:T+av/2-ch*s};
 }
+function shotEnd(){ // biglietto aperto intero
+  const H=stage.offsetHeight,L=endLayout();
+  return {s:L.s,x:0,y:-H/2+card.offsetTop-(L.cy-innerHeight/2)/L.s};
+}
+function placeTitle(){$('#std').style.top=(endLayout().top-innerHeight*.022)+'px'}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const anim=(el,kf,o)=>{const a=el.animate(kf,{fill:'forwards',...o});return a.finished.then(()=>{const l=kf[kf.length-1];for(const k in l)if(k!=='offset'&&k!=='easing')el.style[k]=l[k];a.cancel()},()=>{})};
 
@@ -234,7 +242,7 @@ async function open(){
   // 3. il biglietto si apre
   document.querySelectorAll('.top .shade').forEach(s=>s.animate([{opacity:0},{opacity:.6,offset:.45},{opacity:0}],{duration:1600*k,easing:'ease-in-out'}));
   await anim(top,[{transform:'rotateX(0deg)'}],{duration:1600*k,easing:'cubic-bezier(.4,0,.2,1)'}).catch(()=>{});if(!live())return;
-  card.classList.add('open');
+  card.classList.add('open');placeTitle();$('#std').classList.add('on');
   await camDone.catch(()=>{});if(!live())return;state='open';{const e2=cam(shotEnd()),cur=world.style.transform;if(e2!==cur)anim(world,[{transform:cur},{transform:e2}],{duration:500,easing:'ease-out'})}
   await wait(1600*k);if(live())actions.classList.add('on');
 }
@@ -245,7 +253,7 @@ function reset(){
   [world,flap,top,sealT,...envParts].forEach(el=>{el.style.transform='';el.style.opacity='';el.style.zIndex='';el.style.scale=''});
   sealT.style.clipPath='';sealB.style.clipPath='';sealB.style.visibility='';$('#fimg').style.opacity='';$('#ftint').style.opacity='';
   document.documentElement.classList.add('still-reset');card.classList.remove('open');
-  actions.classList.remove('on');hint.classList.remove('gone');
+  actions.classList.remove('on');$('#std').classList.remove('on');hint.classList.remove('gone');
   view.setAttribute('tabindex','0');view.setAttribute('aria-label','Apri la busta');
   state='closed';draw();
   requestAnimationFrame(()=>document.documentElement.classList.remove('still-reset'));
@@ -270,7 +278,7 @@ dl.addEventListener('click',download);
 view.addEventListener('click',open);
 view.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
 replay.addEventListener('click',reset);
-addEventListener('resize',draw);addEventListener('orientationchange',()=>setTimeout(draw,300));
+addEventListener('resize',()=>{draw();if(state==='open')placeTitle()});addEventListener('orientationchange',()=>setTimeout(draw,300));
 draw();
 if(!still){
   const L=$('#loader'),t0=performance.now();
@@ -278,7 +286,7 @@ if(!still){
   const ready=Promise.all([...['card.jpg','card_in.jpg','seal.png','fibers.png'].map(img),document.fonts?document.fonts.ready:0]);
   Promise.race([ready,wait(7000)]).then(async()=>{await wait(Math.max(0,3200-(performance.now()-t0)));draw();L.classList.add('done');setTimeout(()=>L.remove(),2000)});
 }
-if(still==='open'){state='open';[...envParts,sealT].forEach(el=>el.style.opacity=0);top.style.transform='rotateX(0deg)';card.classList.add('open');draw()}
+if(still==='open'){state='open';[...envParts,sealT].forEach(el=>el.style.opacity=0);top.style.transform='rotateX(0deg)';card.classList.add('open');draw();placeTitle();$('#std').classList.add('on')}
 }
 </script>
 </body>
