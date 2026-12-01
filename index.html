@@ -52,7 +52,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
 .fcast{position:absolute;left:10%;right:10%;top:0;height:46%;opacity:0;background:radial-gradient(60% 100% at 50% 0,rgba(30,38,28,.28),transparent 70%)}
 .part svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 
-.seal{position:absolute;z-index:7;width:17%;height:auto;display:block;pointer-events:none;-webkit-user-select:none;user-select:none}
+.seal{position:absolute;z-index:7;width:17%;height:auto;aspect-ratio:1;display:block;pointer-events:none;-webkit-user-select:none;user-select:none}
 .sealT{-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .sealB{visibility:hidden}
 
@@ -109,7 +109,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
         <div class="half top" id="top"><div class="face inside"><div class="shade"></div></div><div class="face cover"><div class="shade"></div></div></div>
       </div>
       <div class="part body env"><svg id="bodySvg" aria-hidden="true"></svg><div class="fcast" id="fcast"></div></div>
-      <img class="seal sealT" id="sealT" src="seal.png" alt="" draggable="false"><img class="seal sealB env" id="sealB" src="seal.png" alt="" draggable="false">
+      <img class="seal sealT" id="sealT" src="seal.png" width="640" height="640" alt="" draggable="false"><img class="seal sealB env" id="sealB" src="seal.png" width="640" height="640" alt="" draggable="false">
     </div>
   </div>
 </div>
@@ -173,7 +173,8 @@ function draw(){
     <path d="${bottom}" fill="none" stroke="rgba(60,70,55,.12)" stroke-width="1" ${ns} transform="translate(0 .5)"/>`;
   if(state==='closed'){world.style.transform=cam(shotStart());
     // "Apri la busta" subito sotto il timbro
-    const r=sealT.getBoundingClientRect();if(r.height)hint.style.top=(r.bottom+r.height*.06)+'px';}
+    const c=shotStart(),sb=sy+sw-H/2;   // fondo del timbro in coordinate del mondo
+    hint.style.top=(innerHeight/2+(sb-c.y)*c.s+sw*c.s*.04)+'px';}
   if(state==='open')world.style.transform=cam(shotEnd());
 }
 // camera: il punto (x,y) del mondo va al centro dello schermo con scala s
@@ -235,7 +236,7 @@ function reset(){
 view.addEventListener('click',open);
 view.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
 replay.addEventListener('click',reset);
-addEventListener('resize',draw);sealT.addEventListener('load',draw);
+addEventListener('resize',draw);addEventListener('orientationchange',()=>setTimeout(draw,300));
 draw();
 }
 </script>
