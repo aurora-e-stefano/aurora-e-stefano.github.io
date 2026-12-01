@@ -88,10 +88,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
 .fx{position:fixed;inset:0;pointer-events:none;z-index:9}
 .grain{background:var(--grain) 0 0/180px 180px;mix-blend-mode:overlay;opacity:.10}
 .hint{z-index:10;position:fixed;left:0;right:0;bottom:max(64px,calc(env(safe-area-inset-bottom) + 48px));margin:0;text-align:center;pointer-events:none;
-  font:italic 400 clamp(24px,6.6vw,30px)/1.2 var(--serif);letter-spacing:.03em;color:#3b4639;opacity:.85;transition:opacity .5s}
+  font:italic 400 clamp(32px,9vw,42px)/1.15 var(--serif);letter-spacing:.03em;color:#3b4639;opacity:.85;transition:opacity .5s}
 .hint.gone{opacity:0}
-.replay{z-index:10;position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));translate:-50% 0;min-height:48px;padding:4px 22px;border:0;background:none;color:var(--ink);
-  font:italic 400 clamp(22px,5.6vw,26px) var(--serif);letter-spacing:.03em;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .8s}
+.replay{z-index:10;position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));translate:-50% 0;min-height:56px;padding:6px 26px;border:0;background:none;color:var(--ink);
+  font:italic 400 clamp(30px,8.2vw,38px) var(--serif);letter-spacing:.03em;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .8s}
 .replay.on{opacity:.8;pointer-events:auto}.replay:hover{opacity:1}
 .replay:focus-visible,.view:focus-visible{outline:2px solid var(--sage);outline-offset:-4px;border-radius:4px}
 .view{animation:fadein 1.4s ease both}@keyframes fadein{from{opacity:0}}
@@ -182,8 +182,8 @@ function shotStart(){ // busta a tutto schermo, anche tagliata
 }
 function shotEnd(){ // biglietto aperto intero
   const H=stage.offsetHeight,cw=card.offsetWidth,ch=card.offsetHeight;
-  const s=Math.min((innerHeight*.86)/(2*ch),Math.min(innerWidth*.9,620)/cw);
-  return {s,x:0,y:-H/2+card.offsetTop};
+  const s=Math.min((innerHeight*.80)/(2*ch),Math.min(innerWidth*.9,620)/cw);
+  return {s,x:0,y:-H/2+card.offsetTop+innerHeight*.035/s};
 }
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const anim=(el,kf,o)=>{const a=el.animate(kf,{fill:'forwards',...o});return a.finished.then(()=>{const l=kf[kf.length-1];for(const k in l)if(k!=='offset'&&k!=='easing')el.style[k]=l[k];a.cancel()})};
