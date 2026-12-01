@@ -24,6 +24,9 @@
   --script:"Pinyon Script","Snell Roundhand",cursive;
   --serif:"Cormorant Garamond",Garamond,Georgia,serif;
   --W:400px;
+  --paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='.18' intercept='.86'/%3E%3CfeFuncG type='linear' slope='.18' intercept='.86'/%3E%3CfeFuncB type='linear' slope='.18' intercept='.85'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  --fibers:url(fibers.png);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -39,8 +42,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
 
 /* busta: pannello dietro, lembo, cartoncino, tasca davanti */
 .part{position:absolute;left:0;top:0;width:100%}
-.back{height:100%;background:var(--vellum-back);border-radius:2px;box-shadow:0 30px 50px -28px rgba(30,35,28,.5),0 4px 10px -6px rgba(30,35,28,.22);z-index:1}
-.body{height:100%;z-index:5;border-radius:2px;background:var(--vellum);
+.back{height:100%;background:var(--fibers) 40px 70px/180px 180px,var(--vellum-back);border-radius:2px;box-shadow:0 30px 50px -28px rgba(30,35,28,.5),0 4px 10px -6px rgba(30,35,28,.22);z-index:1}
+.body{height:100%;z-index:5;border-radius:2px;background:var(--fibers) 0 0/180px 180px,var(--vellum);
   -webkit-backdrop-filter:blur(4px) saturate(.85);backdrop-filter:blur(4px) saturate(.85);
   box-shadow:inset 0 0 0 .6px rgba(255,255,255,.5)}
 .flap{z-index:6;transform-origin:50% 0;
@@ -48,13 +51,9 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
   -webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px)}
 .part svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 
-.seal{position:absolute;z-index:7;left:50%;width:11%;aspect-ratio:1;translate:-50% -50%;pointer-events:none;
-  border-radius:47% 53% 50% 50%/52% 48% 52% 48%;display:grid;place-items:center;
-  background:radial-gradient(circle at 35% 30%,#8b9a86,#5d6b5a 45%,#3f4a3d 100%);
-  box-shadow:0 1.5px 3px rgba(20,25,18,.35),inset 0 -1.5px 3px rgba(0,0,0,.25),inset 0 1px 1.5px rgba(255,255,255,.25);
-  color:rgba(235,240,228,.9);font:400 17px/1 var(--script)}
-.seal::before{content:"";position:absolute;inset:14%;border-radius:50%;border:.5px solid rgba(255,255,255,.3);box-shadow:inset 0 .5px 1px rgba(0,0,0,.25)}
-.seal span{position:relative;top:.08em;text-shadow:0 -.5px 0 rgba(0,0,0,.35)}
+.seal{position:absolute;z-index:7;width:17%;height:auto;display:block;pointer-events:none;-webkit-user-select:none;user-select:none}
+.sealT{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.sealB{visibility:hidden}
 
 /* cartoncino piegato: non si muove mai, si apre solo a busta sfilata */
 .card{position:absolute;z-index:3;left:2.5%;width:95%;bottom:2.6%;aspect-ratio:160/113;perspective:1400px}
@@ -62,10 +61,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
 .bot{top:0}
 .top{bottom:100%;transform-origin:50% 100%;transform:rotateX(-180deg);transform-style:preserve-3d}
 .face{position:absolute;inset:0;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;
-  background:#faf8f2 url(card.jpg) no-repeat;background-size:100% 200%;container-type:inline-size}
-.bot .face{background-position:50% 100%;box-shadow:0 14px 30px -16px rgba(20,25,18,.45),0 1px 4px -1px rgba(20,25,18,.2)}
-.top .inside{background-position:50% 0}
-.top .cover{transform:rotateX(180deg);background-position:50% 0;box-shadow:0 .5px 2px rgba(20,25,18,.18)}
+  background-color:#faf8f2;background-image:var(--paper),url(card.jpg);background-repeat:repeat,no-repeat;background-size:90px 90px,100% 200%;background-blend-mode:multiply;container-type:inline-size}
+.bot .face{background-position:0 0,50% 100%;box-shadow:0 14px 30px -16px rgba(20,25,18,.45),0 1px 4px -1px rgba(20,25,18,.2)}
+.top .inside{background-position:0 0,50% 0}
+.top .cover{transform:rotateX(180deg);background-position:0 0,50% 0;box-shadow:0 .5px 2px rgba(20,25,18,.18)}
 .bot .face::after,.top .inside::after{content:"";position:absolute;left:0;right:0;height:4%;pointer-events:none}
 .bot .face::after{top:0;height:8%;background:linear-gradient(rgba(60,60,50,.10),transparent)}
 .top .inside::after{bottom:0;height:8%;background:linear-gradient(transparent,rgba(60,60,50,.08))}
@@ -84,17 +83,23 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
 .l5{font:italic 400 3.9cqw/1.3 var(--serif)}
 .open .l2{transition-delay:.35s}.open .l3{transition-delay:.7s}.open .l4{transition-delay:1.05s}.open .l5{transition-delay:1.25s}
 
-.hint{position:fixed;left:0;right:0;bottom:max(28px,calc(env(safe-area-inset-bottom) + 18px));margin:0;text-align:center;pointer-events:none;
+.fx{position:fixed;inset:0;pointer-events:none;z-index:9}
+.leaves{inset:-18%;background:url(leaves.jpg) 30% 20%/max(1100px,140vmax) auto;mix-blend-mode:multiply;opacity:light-dark(.26,.4);transform-origin:20% 0;animation:sway 16s ease-in-out infinite alternate;-webkit-mask-image:radial-gradient(60% 55% at 50% 52%,rgba(0,0,0,.25),#000 80%);mask-image:radial-gradient(60% 55% at 50% 52%,rgba(0,0,0,.25),#000 80%)}
+@keyframes sway{to{transform:translate(1.6%,1.2%) rotate(1.1deg)}}
+.light{background:radial-gradient(85% 65% at 15% 5%,rgba(255,240,214,.55),rgba(255,240,214,0) 65%);mix-blend-mode:soft-light}
+.vig{background:radial-gradient(130% 95% at 45% 40%,rgba(0,0,0,0) 55%,light-dark(rgba(60,50,35,.22),rgba(0,0,0,.45)));mix-blend-mode:multiply}
+.grain{background:var(--grain) 0 0/180px 180px;mix-blend-mode:overlay;opacity:.22}
+.hint{z-index:10;position:fixed;left:0;right:0;bottom:max(28px,calc(env(safe-area-inset-bottom) + 18px));margin:0;text-align:center;pointer-events:none;
   font:italic 400 clamp(18px,4.8vw,22px)/1.3 var(--serif);color:light-dark(#3f4b3d,#e9ede4);letter-spacing:.02em;
   text-shadow:0 0 14px light-dark(rgba(255,255,255,.9),rgba(0,0,0,.6));transition:opacity .5s;animation:breathe 2.8s ease-in-out infinite}
 @keyframes breathe{50%{opacity:.55}}
 .hint.gone{opacity:0;animation:none}
-.replay{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));translate:-50% 0;min-height:44px;padding:0 18px;border:0;background:none;color:var(--ink);
+.replay{z-index:10;position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));translate:-50% 0;min-height:44px;padding:0 18px;border:0;background:none;color:var(--ink);
   font:italic 400 17px var(--serif);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .8s}
 .replay.on{opacity:.75;pointer-events:auto}.replay:hover{opacity:1}
 .replay:focus-visible,.view:focus-visible{outline:2px solid var(--sage);outline-offset:-4px;border-radius:4px}
 .view{animation:fadein 1.4s ease both}@keyframes fadein{from{opacity:0}}
-@media (prefers-reduced-motion:reduce){.hint,.view{animation:none}}
+@media (prefers-reduced-motion:reduce){.hint,.view,.leaves{animation:none}}
 </style>
 </head>
 <body>
@@ -108,10 +113,11 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
         <div class="half top" id="top"><div class="face inside"><div class="shade"></div></div><div class="face cover"><div class="shade"></div></div></div>
       </div>
       <div class="part body env"><svg id="bodySvg" aria-hidden="true"></svg></div>
-      <div class="seal env" id="seal" aria-hidden="true"><span>A&thinsp;S</span></div>
+      <img class="seal sealT" id="sealT" src="seal.png" alt="" draggable="false"><img class="seal sealB env" id="sealB" src="seal.png" alt="" draggable="false">
     </div>
   </div>
 </div>
+<div class="fx leaves" aria-hidden="true"></div><div class="fx light" aria-hidden="true"></div><div class="fx vig" aria-hidden="true"></div><div class="fx grain" aria-hidden="true"></div>
 <p class="hint" id="hint">Tocca per aprire</p>
 <button class="replay" id="replay">Richiudi e riapri</button>
 
@@ -129,11 +135,15 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;
 <script>
 {
 const $=s=>document.querySelector(s);
-const body=document.querySelector('.body'),view=$('#view'),world=$('#world'),stage=$('#stage'),flap=$('#flap'),card=$('#card'),top=$('#top'),seal=$('#seal'),hint=$('#hint'),replay=$('#replay');
-const envParts=[...document.querySelectorAll('.env')].filter(e=>e!==seal);
+const body=document.querySelector('.body'),view=$('#view'),world=$('#world'),stage=$('#stage'),flap=$('#flap'),card=$('#card'),top=$('#top'),sealT=$('#sealT'),sealB=$('#sealB'),hint=$('#hint'),replay=$('#replay');
+const envParts=[...document.querySelectorAll('.env')];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 for(const f of document.querySelectorAll('.inside'))f.append($('#msg').content.cloneNode(true));
 let state='closed',holeClip='none';
+// linea di rottura della ceralacca
+const crack=[];{let y=47;const st=[0,2.5,-1.5,3,1,-2.5,1.5,4,-1,2,-3,1,2.5,-2,1.5,.5];for(let i=0;i<=15;i++){y+=st[i]*.55;crack.push([i/15*100,y+i*.35])}}
+const cT='polygon(0% 0%,100% 0%,'+[...crack].reverse().map(p=>p[0]+'% '+p[1]+'%').join(',')+')';
+const cB='polygon('+crack.map(p=>p[0]+'% '+p[1]+'%').join(',')+',100% 100%,0% 100%)';
 
 function draw(){
   const W=stage.offsetWidth,H=stage.offsetHeight,fh=H*.62,r=W*.07;
@@ -144,7 +154,9 @@ function draw(){
   flap.style.clipPath='polygon('+[[0,0],[W,0],...arc].map(p=>p[0].toFixed(2)+'px '+p[1].toFixed(2)+'px').join(',')+')';
   const P='M0 0 L'+W+' 0 L'+R.join(' ')+' A'+r+' '+r+' 0 0 1 '+L.join(' ')+' Z',ns='vector-effect="non-scaling-stroke"';
   $('#flapSvg').innerHTML=`<path d="${P}" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="1.3" ${ns}/><path d="${P}" fill="none" stroke="rgba(60,70,55,.12)" stroke-width="1" ${ns} transform="translate(0 .4)"/>`;
-  seal.style.top=(fh-r*.5)+'px';
+  const sw=W*.17,sx=W/2-sw/2,sy=fh-r*.45-sw/2;
+  for(const el of [sealT,sealB]){el.style.left=sx+'px';el.style.top=sy+'px'}
+  sealT.style.transformOrigin=`${sw/2}px ${-sy}px`;   // stessa cerniera del lembo
   const bx=W*.5,by=H*.5,br=W*.05;
   const bottom=`M0 ${H} L${bx-br*1.3} ${by+br*.6} Q${bx} ${by-br*.4} ${bx+br*1.3} ${by+br*.6} L${W} ${H}`;
   // tasca davanti: lembi laterali + lembo inferiore, con l'apertura a V in alto dove il cartoncino si vede nudo
@@ -183,11 +195,14 @@ async function open(){
   const k=reduce?.3:1,end=shotEnd();
   // zoom out continuo per tutta la sequenza
   const camDone=anim(world,[{transform:cam(shotStart())},{transform:cam(end)}],{duration:6400*k,delay:150*k,easing:'cubic-bezier(.35,0,.2,1)'});
-  anim(seal,[{opacity:0,scale:1.15}],{duration:450*k,easing:'ease-in'});
-  await wait(250*k);
+  // la ceralacca si spezza: metà resta sul lembo, metà sulla busta
+  sealT.style.clipPath=cT;sealB.style.clipPath=cB;sealB.style.visibility='visible';
+  anim(sealB,[{transform:'translateY(0)'},{transform:'translateY(0.6px)'}],{duration:200*k});
+  await wait(220*k);
+  anim(sealT,[{transform:'perspective(900px) rotateX(0deg)'},{transform:'perspective(900px) rotateX(180deg)'}],{duration:1050*k,easing:'cubic-bezier(.45,.05,.35,1)'});
   // 1. si apre il lembo
   const fl=anim(flap,[{transform:'perspective(900px) rotateX(0deg)'},{transform:'perspective(900px) rotateX(180deg)'}],{duration:1050*k,easing:'cubic-bezier(.45,.05,.35,1)'});
-  await wait(520*k);flap.style.zIndex=2;body.style.clipPath=holeClip;await fl;
+  await wait(520*k);flap.style.zIndex=2;sealT.style.zIndex=2;body.style.clipPath=holeClip;await fl;
   // 2. la busta si sfila da sotto, il cartoncino resta fermo
   const H=stage.offsetHeight,cardTopY=-H/2+card.offsetTop;
   const D=(cardTopY+innerHeight/(2*end.s))-(-H/2)+H*.15;
@@ -206,7 +221,8 @@ async function open(){
   await wait(1600*k);replay.classList.add('on');
 }
 function reset(){
-  [world,flap,top,seal,...envParts].forEach(el=>{el.getAnimations().forEach(a=>a.cancel());el.style.transform='';el.style.opacity='';el.style.zIndex='';el.style.scale=''});
+  [world,flap,top,sealT,...envParts].forEach(el=>{el.getAnimations().forEach(a=>a.cancel());el.style.transform='';el.style.opacity='';el.style.zIndex='';el.style.scale=''});
+  sealT.style.clipPath='';sealB.style.clipPath='';sealB.style.visibility='';
   card.classList.remove('open');replay.classList.remove('on');hint.classList.remove('gone');
   view.setAttribute('tabindex','0');view.setAttribute('aria-label','Apri la busta');
   state='closed';draw();
