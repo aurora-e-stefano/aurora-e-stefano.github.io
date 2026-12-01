@@ -95,12 +95,20 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
 .act{min-height:56px;padding:6px 14px;border:0;background:none;color:var(--ink);font:italic 400 clamp(28px,7.6vw,36px) var(--serif);letter-spacing:.03em;cursor:pointer;opacity:.82}
 .act:hover{opacity:1}.act[disabled]{opacity:.4;cursor:default}
 .act:focus-visible,.view:focus-visible{outline:2px solid var(--sage);outline-offset:-4px;border-radius:4px}
-.view{animation:fadein 1.4s ease both}
-.still .view{animation:none}.still .hint,.still .actions{display:none}.still .ln,.still-reset .ln{transition:none}@keyframes fadein{from{opacity:0}}
-@media (prefers-reduced-motion:reduce){.view{animation:none}}
+.loader{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:24px;
+  background-color:#f4f0e7;background-image:var(--paper);background-size:140px 140px;background-blend-mode:multiply;transition:opacity 1.2s ease}
+.loader p{margin:0;text-align:center;font:italic 300 clamp(30px,8.4vw,46px)/1.2 var(--serif);color:#3b4639;letter-spacing:.01em;animation:lin 1.2s ease both .15s}
+.loader i{font-style:normal;opacity:0;animation:dot 1.5s ease-in-out infinite}
+.loader i:nth-child(2){animation-delay:.25s}.loader i:nth-child(3){animation-delay:.5s}
+@keyframes lin{from{opacity:0;transform:translateY(6px)}}
+@keyframes dot{0%,15%{opacity:0}40%,75%{opacity:1}100%{opacity:0}}
+.loader.done{opacity:0;pointer-events:none}
+.still .loader{display:none}.still .hint,.still .actions{display:none}.still .ln,.still-reset .ln{transition:none}
+@media (prefers-reduced-motion:reduce){.loader p,.loader i{animation:none;opacity:1}}
 </style>
 </head>
 <body>
+<div class="loader" id="loader" role="status" aria-live="polite"><p>volevamo dirti che<span class="dots"><i>.</i><i>.</i><i>.</i></span></p></div>
 <div class="view" id="view" role="button" tabindex="0" aria-label="Apri la busta">
   <div class="world" id="world">
     <div class="stage" id="stage">
@@ -227,7 +235,7 @@ async function open(){
   document.querySelectorAll('.top .shade').forEach(s=>s.animate([{opacity:0},{opacity:.6,offset:.45},{opacity:0}],{duration:1600*k,easing:'ease-in-out'}));
   await anim(top,[{transform:'rotateX(0deg)'}],{duration:1600*k,easing:'cubic-bezier(.4,0,.2,1)'}).catch(()=>{});if(!live())return;
   card.classList.add('open');
-  await camDone.catch(()=>{});if(!live())return;state='open';world.style.transition='transform .6s ease';draw();setTimeout(()=>world.style.transition='',700);
+  await camDone.catch(()=>{});if(!live())return;state='open';{const e2=cam(shotEnd()),cur=world.style.transform;if(e2!==cur)anim(world,[{transform:cur},{transform:e2}],{duration:500,easing:'ease-out'})}
   await wait(1600*k);if(live())actions.classList.add('on');
 }
 function reset(){
@@ -264,6 +272,12 @@ view.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDe
 replay.addEventListener('click',reset);
 addEventListener('resize',draw);addEventListener('orientationchange',()=>setTimeout(draw,300));
 draw();
+if(!still){
+  const L=$('#loader'),t0=performance.now();
+  const img=u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=u});
+  const ready=Promise.all([...['card.jpg','card_in.jpg','seal.png','fibers.png'].map(img),document.fonts?document.fonts.ready:0]);
+  Promise.race([ready,wait(7000)]).then(async()=>{await wait(Math.max(0,2000-(performance.now()-t0)));draw();L.classList.add('done');setTimeout(()=>L.remove(),1400)});
+}
 if(still==='open'){state='open';[...envParts,sealT].forEach(el=>el.style.opacity=0);top.style.transform='rotateX(0deg)';card.classList.add('open');draw()}
 }
 </script>
