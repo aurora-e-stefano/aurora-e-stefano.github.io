@@ -79,7 +79,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
 .open .ln{opacity:1}
 .mono{width:10cqw;aspect-ratio:1;margin:0 auto 2.4cqw;background:#4f5d4a;-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat}
 .l2{font:300 9.4cqw/1 var(--serif);font-style:italic;letter-spacing:-.01em}
-.l2 .amp{font:400 11cqw/1 var(--script);color:#5f6d59;margin:0 1.2cqw 0 .8cqw;position:relative;top:.1em}
+.l2 .amp{font:300 8.2cqw/1 var(--serif);font-style:normal;color:#5f6d59;margin:0 1.6cqw}
 .l3{font:400 3.4cqw/1.3 var(--serif);font-style:italic;margin-top:2.2cqw;color:#4d5a49}
 .l4{font:500 2.6cqw/1.5 var(--serif);letter-spacing:.18em;text-transform:uppercase}
 .l5{font:500 2.6cqw/1.5 var(--serif);letter-spacing:.18em;text-transform:uppercase;color:#4d5a49}
@@ -87,12 +87,12 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
 
 .fx{position:fixed;inset:0;pointer-events:none;z-index:9}
 .grain{background:var(--grain) 0 0/180px 180px;mix-blend-mode:overlay;opacity:.10}
-.hint{z-index:10;position:fixed;left:0;right:0;bottom:max(26px,calc(env(safe-area-inset-bottom) + 16px));margin:0;text-align:center;pointer-events:none;
-  font:italic 400 17px/1.3 var(--serif);color:#3b4639;opacity:.8;transition:opacity .5s}
+.hint{z-index:10;position:fixed;left:0;right:0;bottom:max(64px,calc(env(safe-area-inset-bottom) + 48px));margin:0;text-align:center;pointer-events:none;
+  font:italic 400 clamp(24px,6.6vw,30px)/1.2 var(--serif);letter-spacing:.03em;color:#3b4639;opacity:.85;transition:opacity .5s}
 .hint.gone{opacity:0}
-.replay{z-index:10;position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));translate:-50% 0;min-height:44px;padding:0 18px;border:0;background:none;color:var(--ink);
-  font:italic 400 16px var(--serif);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .8s}
-.replay.on{opacity:.6;pointer-events:auto}.replay:hover{opacity:1}
+.replay{z-index:10;position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));translate:-50% 0;min-height:48px;padding:4px 22px;border:0;background:none;color:var(--ink);
+  font:italic 400 clamp(22px,5.6vw,26px) var(--serif);letter-spacing:.03em;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .8s}
+.replay.on{opacity:.8;pointer-events:auto}.replay:hover{opacity:1}
 .replay:focus-visible,.view:focus-visible{outline:2px solid var(--sage);outline-offset:-4px;border-radius:4px}
 .view{animation:fadein 1.4s ease both}@keyframes fadein{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.view{animation:none}}
@@ -114,14 +114,13 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
   </div>
 </div>
 <div class="fx grain" aria-hidden="true"></div>
-<p class="hint" id="hint">Aprite la busta</p>
+<p class="hint" id="hint">Apri la busta</p>
 <button class="replay" id="replay">Rivedi</button>
 
 <!-- Testo del biglietto: modifica qui. -->
 <template id="msg">
   <div class="msg">
     <div class="grp up">
-      <span class="ln mono" aria-hidden="true"></span>
       <span class="ln l2">Aurora<span class="amp">&amp;</span>Stefano</span>
       <span class="ln l3">annunciano il loro matrimonio</span>
     </div>
