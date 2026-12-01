@@ -25,7 +25,7 @@
   --serif:"Cormorant Garamond",Garamond,Georgia,serif;
   --W:400px;
   --paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='.18' intercept='.86'/%3E%3CfeFuncG type='linear' slope='.18' intercept='.86'/%3E%3CfeFuncB type='linear' slope='.18' intercept='.85'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
-  --fibers:url(fibers.png);
+  --fibers:url(fibers.png?v=1796158436);
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
@@ -46,7 +46,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
   box-shadow:inset 0 0 0 .6px rgba(255,255,255,.5)}
 .flap{z-index:6;transform-origin:50% 0;
   background:none}
-.fimg{position:absolute;background:#faf8f2 url(card.jpg) no-repeat 50% 0/100% 200%;filter:blur(3.2px) saturate(.85)}
+.fimg{position:absolute;background:#faf8f2 url(card.jpg?v=1796158436) no-repeat 50% 0/100% 200%;filter:blur(3.2px) saturate(.85)}
 .ftint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(244,245,239,.66),rgba(244,245,239,.56))}
 .fshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,50,38,.04),rgba(40,50,38,.38));opacity:0}
 .fcast{position:absolute;left:10%;right:10%;top:0;height:46%;opacity:0;background:radial-gradient(60% 100% at 50% 0,rgba(30,38,28,.28),transparent 70%)}
@@ -62,10 +62,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
 .bot{top:0}
 .top{bottom:100%;transform-origin:50% 100%;transform:rotateX(-180deg);transform-style:preserve-3d}
 .face{position:absolute;inset:0;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;
-  background-color:#faf8f2;background-image:var(--paper),url(card_in.jpg);background-repeat:repeat,no-repeat;background-size:90px 90px,100% 200%;background-blend-mode:multiply;container-type:inline-size}
+  background-color:#faf8f2;background-image:var(--paper),url(card_in.jpg?v=1796158436);background-repeat:repeat,no-repeat;background-size:90px 90px,100% 200%;background-blend-mode:multiply;container-type:inline-size}
 .bot .face{background-position:0 0,50% 100%;box-shadow:0 18px 30px -18px rgba(5,8,5,.7),0 1px 3px rgba(5,8,5,.35)}
 .top .inside{background-position:0 0,50% 0}
-.top .cover{transform:rotateX(180deg);background-image:var(--paper),url(card.jpg);background-position:0 0,50% 0;box-shadow:0 .5px 2px rgba(20,25,18,.18)}
+.top .cover{transform:rotateX(180deg);background-image:var(--paper),url(card.jpg?v=1796158436);background-position:0 0,50% 0;box-shadow:0 .5px 2px rgba(20,25,18,.18)}
 .bot .face::after,.top .inside::after{content:"";position:absolute;left:0;right:0;height:4%;pointer-events:none}
 .bot .face::after{top:0;height:5%;background:linear-gradient(rgba(60,60,50,.07),transparent)}
 .top .inside::after{bottom:0;height:5%;background:linear-gradient(transparent,rgba(60,60,50,.05))}
@@ -77,7 +77,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
 .up{bottom:calc(50% + 5.5cqw)}.dn{top:calc(50% + 6cqw)}
 .ln{display:block;opacity:0;transition:opacity 1.6s ease}
 .open .ln{opacity:1}
-.mono{width:10cqw;aspect-ratio:1;margin:0 auto 2.4cqw;background:#4f5d4a;-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat}
+.mono{width:10cqw;aspect-ratio:1;margin:0 auto 2.4cqw;background:#4f5d4a;-webkit-mask:url(logo.png?v=1796158436) center/contain no-repeat;mask:url(logo.png?v=1796158436) center/contain no-repeat}
 .l2{font:300 11.6cqw/1 var(--serif);font-style:italic;letter-spacing:-.01em}
 .l2 .amp{font:300 10cqw/1 var(--serif);font-style:normal;color:#5f6d59;margin:0 1.6cqw}
 .l3{font:400 5.8cqw/1.3 var(--serif);font-style:italic;margin-top:2.2cqw;color:#4d5a49}
@@ -92,7 +92,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
 .hint.gone{opacity:0}
 .std{position:fixed;z-index:10;left:0;right:0;margin:0;text-align:center;translate:0 -100%;font:italic 300 clamp(30px,8.4vw,48px)/1.05 var(--serif);letter-spacing:.01em;color:#e9eee2;opacity:0;pointer-events:none;transition:opacity 1.6s ease}
 .std.on{opacity:1}
-.stdlogo{display:block;width:clamp(44px,12vw,64px);aspect-ratio:1;margin:0 auto clamp(10px,2.4vh,18px);background:#e9eee2;-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat}
+.stdlogo{display:block;width:clamp(44px,12vw,64px);aspect-ratio:1;margin:0 auto clamp(10px,2.4vh,18px);background:#e9eee2;-webkit-mask:url(logo.png?v=1796158436) center/contain no-repeat;mask:url(logo.png?v=1796158436) center/contain no-repeat}
 .actions{position:fixed;z-index:10;left:0;right:0;bottom:max(8px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:clamp(18px,6vw,40px);opacity:0;pointer-events:none;transition:opacity .8s}
 .actions.on{opacity:1;pointer-events:auto}
 .act{min-height:56px;padding:6px 14px;border:0;background:none;color:var(--ink);font:italic 400 clamp(28px,7.6vw,36px) var(--serif);letter-spacing:.03em;cursor:pointer;opacity:.82}
@@ -122,7 +122,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
         <div class="half top" id="top"><div class="face inside"><div class="shade"></div></div><div class="face cover"><div class="shade"></div></div></div>
       </div>
       <div class="part body env"><svg id="bodySvg" aria-hidden="true"></svg><div class="fcast" id="fcast"></div></div>
-      <img class="seal sealT" id="sealT" src="seal.png" width="640" height="640" alt="" draggable="false"><img class="seal sealB env" id="sealB" src="seal.png" width="640" height="640" alt="" draggable="false">
+      <img class="seal sealT" id="sealT" src="seal.png?v=1796158436" width="640" height="640" alt="" draggable="false"><img class="seal sealB env" id="sealB" src="seal.png?v=1796158436" width="640" height="640" alt="" draggable="false">
     </div>
   </div>
 </div>
@@ -264,7 +264,7 @@ function reset(){
 async function download(){
   if(dl.disabled)return;dl.disabled=true;
   try{
-    const src=[['invito-chiuso.jpg','Aurora-Stefano-invito-chiuso.jpg'],['invito-aperto.jpg','Aurora-Stefano-invito-aperto.jpg']];
+    const src=[['invito-chiuso.jpg?v=1796158436','Aurora-Stefano-invito-chiuso.jpg?v=1796158436'],['invito-aperto.jpg?v=1796158436','Aurora-Stefano-invito-aperto.jpg?v=1796158436']];
     const files=await Promise.all(src.map(async([u,n])=>new File([await (await fetch(u)).blob()],n,{type:'image/jpeg'})));
     const touch=matchMedia('(pointer:coarse)').matches;
     if(touch&&navigator.canShare&&navigator.canShare({files})){
@@ -272,7 +272,7 @@ async function download(){
     }else{
       for(const f of files){const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);await wait(500)}
     }
-  }catch(e){window.open('invito-aperto.jpg','_blank')}
+  }catch(e){window.open('invito-aperto.jpg?v=1796158436','_blank')}
   finally{dl.disabled=false}
 }
 dl.addEventListener('click',download);
@@ -284,7 +284,7 @@ draw();
 if(!still){
   const L=$('#loader'),t0=performance.now();
   const img=u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=u});
-  const ready=Promise.all([...['card.jpg','card_in.jpg','seal.png','fibers.png'].map(img),document.fonts?document.fonts.ready:0]);
+  const ready=Promise.all([...['card.jpg?v=1796158436','card_in.jpg?v=1796158436','seal.png?v=1796158436','fibers.png?v=1796158436'].map(img),document.fonts?document.fonts.ready:0]);
   Promise.race([ready,wait(7000)]).then(async()=>{await wait(Math.max(0,3200-(performance.now()-t0)));draw();L.classList.add('done');setTimeout(()=>L.remove(),2000)});
 }
 if(still==='open'){state='open';[...envParts,sealT].forEach(el=>el.style.opacity=0);top.style.transform='rotateX(0deg)';card.classList.add('open');draw();placeTitle();$('#std').classList.add('on')}
