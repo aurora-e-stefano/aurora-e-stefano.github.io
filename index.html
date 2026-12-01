@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora &amp; Stefano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tenero, sobrio, tanta aria. Un solo oggetto.
+   IDEA: la busta vellum vera: il cartoncino resta fermo, il lembo si apre e la busta si sfila da sotto.
+   PICTURE: camera che parte a tutto schermo sulla busta e fa uno zoom out continuo fino al biglietto intero.
+   COLOUR and TYPE: carta calda e verde salvia dell'incisione; Pinyon Script per il messaggio, Cormorant per i dettagli.
+   LAYOUT: mobile first; la "camera" è una trasformazione sul mondo, calcolata sulla dimensione dello schermo. */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ebe6dc,#1b201c);
+  --bg2:light-dark(#f4f0e8,#262c27);
+  --ink:light-dark(#4b5649,#c8cfc3);
+  --sage:#5d6b5a;
+  --vellum:light-dark(rgba(250,249,245,.52),rgba(236,238,232,.42));
+  --vellum-back:light-dark(rgba(246,245,240,.62),rgba(226,229,222,.32));
+  --script:"Pinyon Script","Snell Roundhand",cursive;
+  --serif:"Cormorant Garamond",Garamond,Georgia,serif;
+  --W:400px;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--serif);overflow:hidden;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;
+  background:radial-gradient(120% 80% at 50% 45%,var(--bg2),transparent 70%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.view{position:fixed;inset:0;height:100dvh;overflow:hidden;cursor:pointer;outline:none}
+.world{position:absolute;left:50%;top:50%;width:0;height:0;transform-origin:0 0}
+.stage{position:absolute;width:var(--W);aspect-ratio:162/114;left:calc(var(--W) / -2);top:calc(var(--W) * -57 / 162)}
+
+/* busta: pannello dietro, lembo, cartoncino, tasca davanti */
+.part{position:absolute;left:0;top:0;width:100%}
+.back{height:100%;background:var(--vellum-back);border-radius:2px;box-shadow:0 30px 50px -28px rgba(30,35,28,.5),0 4px 10px -6px rgba(30,35,28,.22);z-index:1}
+.body{height:100%;z-index:5;border-radius:2px;background:var(--vellum);
+  -webkit-backdrop-filter:blur(4px) saturate(.85);backdrop-filter:blur(4px) saturate(.85);
+  box-shadow:inset 0 0 0 .6px rgba(255,255,255,.5)}
+.flap{z-index:6;transform-origin:50% 0;
+  background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.14));
+  -webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px)}
+.part svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+
+.seal{position:absolute;z-index:7;left:50%;width:11%;aspect-ratio:1;translate:-50% -50%;pointer-events:none;
+  border-radius:47% 53% 50% 50%/52% 48% 52% 48%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#8b9a86,#5d6b5a 45%,#3f4a3d 100%);
+  box-shadow:0 1.5px 3px rgba(20,25,18,.35),inset 0 -1.5px 3px rgba(0,0,0,.25),inset 0 1px 1.5px rgba(255,255,255,.25);
+  color:rgba(235,240,228,.9);font:400 17px/1 var(--script)}
+.seal::before{content:"";position:absolute;inset:14%;border-radius:50%;border:.5px solid rgba(255,255,255,.3);box-shadow:inset 0 .5px 1px rgba(0,0,0,.25)}
+.seal span{position:relative;top:.08em;text-shadow:0 -.5px 0 rgba(0,0,0,.35)}
+
+/* cartoncino piegato: non si muove mai, si apre solo a busta sfilata */
+.card{position:absolute;z-index:3;left:2.5%;width:95%;bottom:2.6%;aspect-ratio:160/113;perspective:1400px}
+.half{position:absolute;left:0;width:100%;height:100%}
+.bot{top:0}
+.top{bottom:100%;transform-origin:50% 100%;transform:rotateX(-180deg);transform-style:preserve-3d}
+.face{position:absolute;inset:0;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;
+  background:#faf8f2 url(card.jpg) no-repeat;background-size:100% 200%;container-type:inline-size}
+.bot .face{background-position:50% 100%;box-shadow:0 14px 30px -16px rgba(20,25,18,.45),0 1px 4px -1px rgba(20,25,18,.2)}
+.top .inside{background-position:50% 0}
+.top .cover{transform:rotateX(180deg);background-position:50% 0;box-shadow:0 .5px 2px rgba(20,25,18,.18)}
+.bot .face::after,.top .inside::after{content:"";position:absolute;left:0;right:0;height:4%;pointer-events:none}
+.bot .face::after{top:0;height:8%;background:linear-gradient(rgba(60,60,50,.10),transparent)}
+.top .inside::after{bottom:0;height:8%;background:linear-gradient(transparent,rgba(60,60,50,.08))}
+.shade{position:absolute;inset:0;background:linear-gradient(rgba(40,45,35,0),rgba(40,45,35,.35));opacity:0;pointer-events:none}
+
+.msg{position:absolute;left:0;width:100%;height:200%}
+.bot .msg{top:-100%}.top .msg{top:0}
+.msg .txt{position:absolute;left:50%;top:52.5%;translate:-50% -50%;width:86cqw;text-align:center;color:#3f4b3d}
+.msg .txt::before{content:"";position:absolute;inset:-12% -22%;z-index:-1;background:radial-gradient(closest-side,rgba(250,248,242,.88),rgba(250,248,242,.66) 55%,transparent)}
+.ln{display:block;opacity:0;transform:translateY(1.5cqw);transition:opacity 1.2s ease,transform 1.2s ease}
+.open .ln{opacity:1;transform:none}
+.l1{font:400 6.4cqw/1.15 var(--script)}
+.l2{font:400 10.6cqw/1.1 var(--script);margin:.5cqw 0 .2cqw;color:#34402f}
+.l3{font:400 5.6cqw/1.2 var(--script)}
+.l4{font:500 3.3cqw/1.3 var(--serif);letter-spacing:.14em;margin-top:2.6cqw;text-transform:uppercase}
+.l5{font:italic 400 3.9cqw/1.3 var(--serif)}
+.open .l2{transition-delay:.35s}.open .l3{transition-delay:.7s}.open .l4{transition-delay:1.05s}.open .l5{transition-delay:1.25s}
+
+.hint{position:fixed;left:0;right:0;bottom:max(28px,calc(env(safe-area-inset-bottom) + 18px));margin:0;text-align:center;pointer-events:none;
+  font:italic 400 clamp(18px,4.8vw,22px)/1.3 var(--serif);color:light-dark(#3f4b3d,#e9ede4);letter-spacing:.02em;
+  text-shadow:0 0 14px light-dark(rgba(255,255,255,.9),rgba(0,0,0,.6));transition:opacity .5s;animation:breathe 2.8s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.55}}
+.hint.gone{opacity:0;animation:none}
+.replay{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));translate:-50% 0;min-height:44px;padding:0 18px;border:0;background:none;color:var(--ink);
+  font:italic 400 17px var(--serif);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .8s}
+.replay.on{opacity:.75;pointer-events:auto}.replay:hover{opacity:1}
+.replay:focus-visible,.view:focus-visible{outline:2px solid var(--sage);outline-offset:-4px;border-radius:4px}
+.view{animation:fadein 1.4s ease both}@keyframes fadein{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.hint,.view{animation:none}}
+</style>
+</head>
+<body>
+<div class="view" id="view" role="button" tabindex="0" aria-label="Apri la busta">
+  <div class="world" id="world">
+    <div class="stage" id="stage">
+      <div class="part back env"></div>
+      <div class="part flap env" id="flap"><svg id="flapSvg" aria-hidden="true"></svg></div>
+      <div class="card" id="card">
+        <div class="half bot"><div class="face inside"></div></div>
+        <div class="half top" id="top"><div class="face inside"><div class="shade"></div></div><div class="face cover"><div class="shade"></div></div></div>
+      </div>
+      <div class="part body env"><svg id="bodySvg" aria-hidden="true"></svg></div>
+      <div class="seal env" id="seal" aria-hidden="true"><span>A&thinsp;S</span></div>
+    </div>
+  </div>
+</div>
+<p class="hint" id="hint">Tocca per aprire</p>
+<button class="replay" id="replay">Richiudi e riapri</button>
+
+<!-- Testo del biglietto: modifica qui. -->
+<template id="msg">
+  <div class="msg"><div class="txt">
+    <span class="ln l1">Con immensa gioia</span>
+    <span class="ln l2">Aurora &amp; Stefano</span>
+    <span class="ln l3">vi invitano al loro matrimonio</span>
+    <span class="ln l4">Giorno · Mese · Anno</span>
+    <span class="ln l5">Luogo della cerimonia</span>
+  </div></div>
+</template>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const body=document.querySelector('.body'),view=$('#view'),world=$('#world'),stage=$('#stage'),flap=$('#flap'),card=$('#card'),top=$('#top'),seal=$('#seal'),hint=$('#hint'),replay=$('#replay');
+const envParts=[...document.querySelectorAll('.env')].filter(e=>e!==seal);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+for(const f of document.querySelectorAll('.inside'))f.append($('#msg').content.cloneNode(true));
+let state='closed',holeClip='none';
+
+function draw(){
+  const W=stage.offsetWidth,H=stage.offsetHeight,fh=H*.62,r=W*.07;
+  const a=Math.atan((W/2)/fh),d=r/Math.tan(a),cy=fh-r/Math.sin(a),len=Math.hypot(W/2,fh),ux=(W/2)/len,uy=fh/len;
+  const L=[W/2-ux*d,fh-uy*d],R=[W/2+ux*d,fh-uy*d],a0=Math.atan2(R[1]-cy,R[0]-W/2),a1=Math.atan2(L[1]-cy,L[0]-W/2),arc=[];
+  for(let i=0;i<=14;i++){const t=a0+(a1-a0)*i/14;arc.push([W/2+r*Math.cos(t),cy+r*Math.sin(t)])}
+  flap.style.height=fh+'px';
+  flap.style.clipPath='polygon('+[[0,0],[W,0],...arc].map(p=>p[0].toFixed(2)+'px '+p[1].toFixed(2)+'px').join(',')+')';
+  const P='M0 0 L'+W+' 0 L'+R.join(' ')+' A'+r+' '+r+' 0 0 1 '+L.join(' ')+' Z',ns='vector-effect="non-scaling-stroke"';
+  $('#flapSvg').innerHTML=`<path d="${P}" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="1.3" ${ns}/><path d="${P}" fill="none" stroke="rgba(60,70,55,.12)" stroke-width="1" ${ns} transform="translate(0 .4)"/>`;
+  seal.style.top=(fh-r*.5)+'px';
+  const bx=W*.5,by=H*.5,br=W*.05;
+  const bottom=`M0 ${H} L${bx-br*1.3} ${by+br*.6} Q${bx} ${by-br*.4} ${bx+br*1.3} ${by+br*.6} L${W} ${H}`;
+  // tasca davanti: lembi laterali + lembo inferiore, con l'apertura a V in alto dove il cartoncino si vede nudo
+  const q=[],p0=[bx-br*1.3,by+br*.6],pc=[bx,by-br*.4],p1=[bx+br*1.3,by+br*.6];
+  for(let i=0;i<=10;i++){const t=i/10,u=1-t;q.push([u*u*p0[0]+2*u*t*pc[0]+t*t*p1[0],u*u*p0[1]+2*u*t*pc[1]+t*t*p1[1]])}
+  const hole=[[0,0],[W*.43,H*.47],...q,[W*.57,H*.47],[W,0],[W,H],[0,H]];
+  holeClip='polygon('+hole.map(p=>p[0].toFixed(2)+'px '+p[1].toFixed(2)+'px').join(',')+')';
+  body.style.clipPath=state==='closed'?'none':holeClip;
+  $('#bodySvg').innerHTML=`
+    <path d="M0 0 L${W*.43} ${H*.47}" stroke="rgba(255,255,255,.6)" stroke-width="1" ${ns}/><path d="M${W} 0 L${W*.57} ${H*.47}" stroke="rgba(255,255,255,.6)" stroke-width="1" ${ns}/>
+    <path d="M${W*.03} ${H*.9} L${W*.36} ${H*.6}" stroke="rgba(255,255,255,.28)" stroke-width="${W*.032}" stroke-linecap="round"/>
+    <path d="M${W*.97} ${H*.9} L${W*.64} ${H*.6}" stroke="rgba(255,255,255,.28)" stroke-width="${W*.032}" stroke-linecap="round"/>
+    <path d="${bottom}" fill="rgba(255,255,255,.10)" stroke="rgba(255,255,255,.95)" stroke-width="1.3" ${ns}/>
+    <path d="${bottom}" fill="none" stroke="rgba(60,70,55,.12)" stroke-width="1" ${ns} transform="translate(0 .5)"/>`;
+  if(state==='closed')world.style.transform=cam(shotStart());
+  if(state==='open')world.style.transform=cam(shotEnd());
+}
+// camera: il punto (x,y) del mondo va al centro dello schermo con scala s
+const cam=({s,x,y})=>`scale(${s}) translate(${-x}px,${-y}px)`;
+function shotStart(){ // busta a tutto schermo, anche tagliata
+  const W=stage.offsetWidth,H=stage.offsetHeight;
+  return {s:Math.max(innerWidth/W,innerHeight/H)*1.04,x:0,y:H*.06};
+}
+function shotEnd(){ // biglietto aperto intero
+  const H=stage.offsetHeight,cw=card.offsetWidth,ch=card.offsetHeight;
+  const s=Math.min((innerHeight*.86)/(2*ch),Math.min(innerWidth*.9,620)/cw);
+  return {s,x:0,y:-H/2+card.offsetTop};
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const anim=(el,kf,o)=>{const a=el.animate(kf,{fill:'forwards',...o});return a.finished.then(()=>{const l=kf[kf.length-1];for(const k in l)if(k!=='offset'&&k!=='easing')el.style[k]=l[k];a.cancel()})};
+
+async function open(){
+  if(state!=='closed')return;state='busy';
+  view.setAttribute('aria-label','Invito aperto');view.removeAttribute('tabindex');
+  hint.classList.add('gone');
+  const k=reduce?.3:1,end=shotEnd();
+  // zoom out continuo per tutta la sequenza
+  const camDone=anim(world,[{transform:cam(shotStart())},{transform:cam(end)}],{duration:6400*k,delay:150*k,easing:'cubic-bezier(.35,0,.2,1)'});
+  anim(seal,[{opacity:0,scale:1.15}],{duration:450*k,easing:'ease-in'});
+  await wait(250*k);
+  // 1. si apre il lembo
+  const fl=anim(flap,[{transform:'perspective(900px) rotateX(0deg)'},{transform:'perspective(900px) rotateX(180deg)'}],{duration:1050*k,easing:'cubic-bezier(.45,.05,.35,1)'});
+  await wait(520*k);flap.style.zIndex=2;body.style.clipPath=holeClip;await fl;
+  // 2. la busta si sfila da sotto, il cartoncino resta fermo
+  const H=stage.offsetHeight,cardTopY=-H/2+card.offsetTop;
+  const D=(cardTopY+innerHeight/(2*end.s))-(-H/2)+H*.15;
+  const slideMs=3000*k;
+  envParts.forEach(el=>anim(el,[
+    {transform:'translateY(0px)'+(el===flap?' perspective(900px) rotateX(180deg)':''),opacity:1},
+    {opacity:1,offset:.8},
+    {transform:`translateY(${D}px)`+(el===flap?' perspective(900px) rotateX(180deg)':''),opacity:0}],
+    {duration:slideMs,easing:'cubic-bezier(.45,0,.35,1)'}));
+  await wait(slideMs*.78);
+  // 3. il biglietto si apre
+  document.querySelectorAll('.top .shade').forEach(s=>s.animate([{opacity:0},{opacity:.6,offset:.45},{opacity:0}],{duration:1600*k,easing:'ease-in-out'}));
+  await anim(top,[{transform:'rotateX(0deg)'}],{duration:1600*k,easing:'cubic-bezier(.4,0,.2,1)'});
+  card.classList.add('open');
+  await camDone;state='open';
+  await wait(1600*k);replay.classList.add('on');
+}
+function reset(){
+  [world,flap,top,seal,...envParts].forEach(el=>{el.getAnimations().forEach(a=>a.cancel());el.style.transform='';el.style.opacity='';el.style.zIndex='';el.style.scale=''});
+  card.classList.remove('open');replay.classList.remove('on');hint.classList.remove('gone');
+  view.setAttribute('tabindex','0');view.setAttribute('aria-label','Apri la busta');
+  state='closed';draw();
+  view.animate([{opacity:0},{opacity:1}],{duration:900,easing:'ease'});
+}
+view.addEventListener('click',open);
+view.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+replay.addEventListener('click',reset);
+addEventListener('resize',draw);
+draw();
+}
+</script>
+</body>
+</html>
