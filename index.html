@@ -90,8 +90,9 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
 .hint{z-index:10;position:fixed;left:0;right:0;top:62%;margin:0;text-align:center;pointer-events:none;
   font:italic 400 clamp(28px,7.6vw,36px)/1.15 var(--serif);letter-spacing:.03em;color:#3b4639;opacity:.85;transition:opacity .5s}
 .hint.gone{opacity:0}
-.std{position:fixed;z-index:10;left:0;right:0;margin:0;text-align:center;translate:0 -100%;font:italic 300 clamp(34px,9.6vw,54px)/1.05 var(--serif);letter-spacing:.01em;color:#e9eee2;opacity:0;pointer-events:none;transition:opacity 1.6s ease}
+.std{position:fixed;z-index:10;left:0;right:0;margin:0;text-align:center;translate:0 -100%;font:italic 300 clamp(30px,8.4vw,48px)/1.05 var(--serif);letter-spacing:.01em;color:#e9eee2;opacity:0;pointer-events:none;transition:opacity 1.6s ease}
 .std.on{opacity:1}
+.stdlogo{display:block;width:clamp(44px,12vw,64px);aspect-ratio:1;margin:0 auto clamp(10px,2.4vh,18px);background:#e9eee2;-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat}
 .actions{position:fixed;z-index:10;left:0;right:0;bottom:max(8px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:clamp(18px,6vw,40px);opacity:0;pointer-events:none;transition:opacity .8s}
 .actions.on{opacity:1;pointer-events:auto}
 .act{min-height:56px;padding:6px 14px;border:0;background:none;color:var(--ink);font:italic 400 clamp(28px,7.6vw,36px) var(--serif);letter-spacing:.03em;cursor:pointer;opacity:.82}
@@ -126,7 +127,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:ra
   </div>
 </div>
 <div class="fx grain" aria-hidden="true"></div>
-<h1 class="std" id="std">Save the date</h1>
+<h1 class="std" id="std"><span class="stdlogo" aria-hidden="true"></span>non prendere impegni</h1>
 <p class="hint" id="hint">Apri la busta</p>
 <div class="actions" id="actions"><button class="act" id="replay">Rivedi</button><button class="act" id="dl">Scarica</button></div>
 
@@ -199,7 +200,7 @@ function shotStart(){ // busta a tutto schermo, anche tagliata
 }
 function shotFit(){const W=stage.offsetWidth,H=stage.offsetHeight;return {s:Math.min(innerWidth*.84/W,innerHeight*.84/H),x:0,y:0}}
 function endLayout(){
-  const vh=innerHeight,ch=card.offsetHeight,cw=card.offsetWidth,T=vh*.15,B=still?vh*.05:vh*.11,av=vh-T-B;
+  const vh=innerHeight,ch=card.offsetHeight,cw=card.offsetWidth,T=vh*.21,B=still?vh*.05:vh*.11,av=vh-T-B;
   const s=Math.min(av*.96/(2*ch),Math.min(innerWidth*.9,620)/cw);
   return {s,cy:T+av/2,top:T+av/2-ch*s};
 }
