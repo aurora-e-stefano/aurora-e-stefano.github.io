@@ -2,112 +2,128 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2c362b">
 <title>Trova il tuo posto · Aurora &amp; Stefano</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
 <style>
-/* VOICE: lo stesso dell'invito, sobrio e caldo.
-   IDEA: la pianta dall'alto del prato, come la foto: due serpentine bianche e il tavolo degli sposi in testa.
-   PICTURE: mappa SVG con le sedie; il posto cercato si accende.
-   COLOUR and TYPE: verde oliva pieno, carta crema, Cormorant Garamond.
-   LAYOUT: mobile first (si arriva dal QR): titolo, ricerca, risultato, mappa; su schermi larghi ricerca a sinistra e mappa a destra. */
-:root{--bg:#2c362b;--bg2:#3a4638;--ink:#e9eee2;--mute:#b9c2b1;--paper:#faf8f2;--paper-ink:#33402f;--sage:#5d6b5a;--chair:#a8b39f;--gold:#d8b25a;
-  --serif:"Cormorant Garamond",Garamond,Georgia,serif;color-scheme:dark}
+/* VOICE: lo stesso dell'invito: sobrio, caldo, poche cose.
+   IDEA: un segnaposto di carta che ti dice tavolo e posto, e la pianta del prato che ti porta lì.
+   PICTURE: pianta dall'alto come la foto; scelto il nome, la camera si avvicina al tuo posto.
+   COLOUR and TYPE: verde oliva pieno, carta crema, oro solo per "il tuo posto"; Cormorant Garamond.
+   LAYOUT: una colonna da telefono (si arriva dal QR); su computer la stessa colonna, centrata. */
+:root{--bg:#2c362b;--bg2:#384336;--grass:#334031;--ink:#eef1e8;--mute:#b3bcab;--paper:#faf8f2;--pink:#33402f;--pmute:#6b7764;
+  --chair:#9fab96;--gold:#d9b45c;--serif:"Cormorant Garamond",Garamond,Georgia,serif;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:400 18px/1.45 var(--serif);font-variant-numeric:lining-nums;min-height:100dvh;overflow-x:clip}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(90% 60% at 30% 10%,var(--bg2),transparent 70%)}
-main{position:relative;max-width:1080px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 18px 40px;display:grid;gap:22px}
-.head{text-align:center}
-.mono{width:54px;height:54px;margin:0 auto 12px;background:var(--ink);-webkit-mask:url(../logo.png) center/contain no-repeat;mask:url(../logo.png) center/contain no-repeat}
-h1{margin:0;font:italic 300 clamp(36px,10vw,52px)/1.05 var(--serif)}
-.sub{margin:6px 0 0;color:var(--mute);font-style:italic}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.45 var(--serif);font-variant-numeric:lining-nums;-webkit-tap-highlight-color:transparent}
+main{max-width:520px;margin:0 auto;padding:max(26px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom))}
 
-.search{position:relative}
-.search label{display:block;font-style:italic;color:var(--mute);margin:0 0 6px 4px}
-.search input{width:100%;min-height:56px;padding:12px 18px;border-radius:30px;border:1px solid rgba(233,238,226,.35);background:rgba(250,248,242,.07);color:var(--ink);
-  font:400 21px var(--serif);outline:none;transition:border-color .2s,background .2s}
-.search input::placeholder{color:rgba(233,238,226,.45);font-style:italic}
-.search input:focus{border-color:var(--ink);background:rgba(250,248,242,.12)}
-.list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
-.list button{width:100%;min-height:48px;text-align:left;padding:10px 18px;border-radius:24px;border:1px solid rgba(233,238,226,.18);background:transparent;color:var(--ink);font:400 19px var(--serif);cursor:pointer;display:flex;justify-content:space-between;gap:12px}
-.list button span{color:var(--mute);font-style:italic;font-size:16px;white-space:nowrap}
-.list button:hover,.list button:focus-visible{background:rgba(250,248,242,.1);outline:none;border-color:rgba(233,238,226,.5)}
-.empty{margin:10px 4px 0;color:var(--mute);font-style:italic}
+.head{text-align:center;margin-bottom:22px}
+.mono{width:46px;height:46px;margin:0 auto 10px;background:var(--ink);opacity:.9;-webkit-mask:url(../logo.png) center/contain no-repeat;mask:url(../logo.png) center/contain no-repeat}
+h1{margin:0;font:italic 300 clamp(34px,9.5vw,46px)/1.05 var(--serif)}
+.sub{margin:4px 0 0;color:var(--mute);font-style:italic;font-size:17px}
 
-/* il risultato è un piccolo cartoncino, come il biglietto */
-.card{background:var(--paper);color:var(--paper-ink);border-radius:3px;padding:20px 22px 18px;text-align:center;box-shadow:0 18px 30px -18px rgba(0,0,0,.6);
-  animation:rise .6s cubic-bezier(.2,.7,.2,1)}
-@keyframes rise{from{opacity:0;transform:translateY(10px)}}
-.card .who{font:italic 300 30px/1.1 var(--serif)}
-.card .where{margin-top:10px;font:500 14px/1.5 var(--serif);letter-spacing:.16em;text-transform:uppercase}
-.card .where b{font-weight:600}.card .where span{white-space:nowrap}
-.card .near{margin-top:8px;font-style:italic;color:#56634f;font-size:17px}
-.card[hidden]{display:none}
+/* ricerca */
+.search{position:relative;z-index:5}
+.field{position:relative}
+.field input{width:100%;height:58px;padding:0 52px 0 22px;border-radius:29px;border:1px solid rgba(238,241,232,.28);background:rgba(250,248,242,.06);color:var(--ink);
+  font:400 21px var(--serif);outline:none;-webkit-appearance:none;appearance:none;transition:border-color .2s,background .2s}
+.field input::placeholder{color:rgba(238,241,232,.5);font-style:italic}
+.field input:focus{border-color:rgba(238,241,232,.8);background:rgba(250,248,242,.1)}
+.field input::-webkit-search-cancel-button{display:none}
+.clear{position:absolute;right:7px;top:7px;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--mute);font:300 28px/1 var(--serif);cursor:pointer}
+.clear[hidden]{display:none}
+.drop{position:absolute;left:0;right:0;top:64px;margin:0;padding:6px;list-style:none;background:var(--paper);color:var(--pink);border-radius:14px;
+  box-shadow:0 22px 40px -16px rgba(0,0,0,.7);max-height:50vh;overflow:auto}
+.drop[hidden]{display:none}
+.drop button{width:100%;min-height:52px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 14px;border:0;border-radius:9px;background:none;
+  color:inherit;font:400 20px var(--serif);text-align:left;cursor:pointer}
+.drop button small{color:var(--pmute);font-style:italic;font-size:16px;white-space:nowrap}
+.drop button mark{background:none;color:inherit;font-weight:600}
+.drop button:hover,.drop button.act{background:#efece3}
+.drop .none{padding:14px;font-style:italic;color:var(--pmute)}
 
-.mapbox{position:relative}
-.map{display:block;width:100%;height:auto;max-height:78vh;margin:0 auto}
-.legend{display:flex;justify-content:center;gap:18px;color:var(--mute);font-style:italic;font-size:16px;margin-top:6px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
-.tip{position:absolute;pointer-events:none;transform:translate(-50%,calc(-100% - 12px));background:var(--paper);color:var(--paper-ink);padding:4px 10px;border-radius:3px;font:italic 400 16px var(--serif);white-space:nowrap;box-shadow:0 6px 14px -6px rgba(0,0,0,.6)}
-.tip[hidden]{display:none}
-.seat{cursor:pointer;transition:fill .25s}
-.seat:hover{fill:var(--ink)}
-.on{fill:var(--gold)!important}
-.ring{fill:none;stroke:var(--gold);stroke-width:1.6;transform-box:fill-box;transform-origin:center;animation:ping 1.8s ease-out infinite}
-@keyframes ping{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.4);opacity:0}}
-.note{color:var(--mute);font-size:14px;font-style:italic;text-align:center;margin:0}
+/* segnaposto con il risultato */
+.place{margin-top:18px;background:var(--paper);color:var(--pink);border-radius:4px;padding:18px 20px 16px;box-shadow:0 20px 34px -20px rgba(0,0,0,.75);text-align:center;animation:rise .55s cubic-bezier(.2,.7,.2,1)}
+.place[hidden]{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.place .name{font:italic 300 30px/1.1 var(--serif)}
+.nums{display:grid;grid-template-columns:1fr 1px 1fr;align-items:center;margin:14px 0 10px}
+.nums .sep{height:44px;background:#ddd9cd}
+.nums small{display:block;font:500 12px/1 var(--serif);letter-spacing:.18em;text-transform:uppercase;color:var(--pmute)}
+.nums b{display:block;font:400 50px/1.05 var(--serif)}
+.side{font-style:italic;color:var(--pmute);font-size:17px}
+.near{margin-top:6px;padding-top:10px;border-top:1px solid #e6e2d8;font-size:17px}
+.near i{color:var(--pmute)}
 
-@media (min-width:820px){
-  main{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start;column-gap:48px;padding-top:56px}
-  .head{grid-column:1;text-align:left}.mono{margin-left:0}
-  .side{grid-column:1;display:grid;gap:22px}
-  .mapbox{grid-column:2;grid-row:1 / span 3;position:sticky;top:24px}
-}
-@media (prefers-reduced-motion:reduce){.ring,.card{animation:none}}
+/* pianta */
+.plan{position:relative;margin-top:18px;border-radius:16px;background:var(--grass);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(238,241,232,.07)}
+.plan svg{display:block;width:100%;height:auto;aspect-ratio:400/610;touch-action:manipulation}
+.planbar{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:58px;padding:6px 12px 10px;border-top:1px solid rgba(238,241,232,.07)}
+.planbar span{font-style:italic;color:var(--mute);font-size:15px;padding-left:4px}
+.zoom{pointer-events:auto;min-height:40px;padding:0 16px;border-radius:20px;border:1px solid rgba(238,241,232,.3);background:rgba(44,54,43,.75);color:var(--ink);font:italic 400 16px var(--serif);cursor:pointer}
+.zoom[hidden]{display:none}
+.seat{fill:var(--chair);cursor:pointer;transition:fill .3s}
+.seat.me{fill:var(--gold)}
+.seat.nb{fill:#d7dccf}
+.num{fill:#2c362b;font:600 6px var(--serif);text-anchor:middle;dominant-baseline:central;pointer-events:none;opacity:0;transition:opacity .4s}
+.zoomed .num{opacity:.75}
+.lbl{font:italic 400 13px var(--serif);fill:var(--mute)}
+.tname{font:500 9px var(--serif);letter-spacing:.2em;fill:var(--pmute);text-anchor:middle}
+.pin{pointer-events:none}
+.pin rect{fill:var(--paper)}
+.pin text{fill:var(--pink);font:italic 400 11px var(--serif);text-anchor:middle;dominant-baseline:central}
+.ring{fill:none;stroke:var(--gold);stroke-width:1.4;transform-box:fill-box;transform-origin:center;animation:ping 1.8s ease-out infinite}
+@keyframes ping{0%{transform:scale(.7);opacity:1}100%{transform:scale(2.3);opacity:0}}
+.hint{margin:12px 4px 0;text-align:center;color:var(--mute);font-style:italic;font-size:16px}
+.foot{margin-top:22px;text-align:center;color:rgba(179,188,171,.7);font-style:italic;font-size:14px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.ring,.place{animation:none}}
 </style>
 </head>
 <body>
 <main>
-  <div class="head">
+  <header class="head">
     <div class="mono" aria-hidden="true"></div>
     <h1>Trova il tuo posto</h1>
     <p class="sub">Aurora &amp; Stefano · 17 luglio 2027</p>
+  </header>
+
+  <div class="search" id="search">
+    <div class="field">
+      <input id="q" type="search" inputmode="search" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search"
+        placeholder="Il tuo nome o cognome" aria-label="Il tuo nome o cognome" aria-controls="drop" aria-expanded="false" role="combobox">
+      <button class="clear" id="clr" type="button" aria-label="Cancella" hidden>×</button>
+    </div>
+    <ul class="drop" id="drop" role="listbox" hidden></ul>
   </div>
 
-  <div class="side">
-    <div class="search">
-      <label for="q">Scrivi il tuo nome o cognome</label>
-      <input id="q" type="search" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="es. Giulia Rossi">
-      <ul class="list" id="list"></ul>
-      <p class="empty" id="empty" hidden>Nessun nome trovato. Prova con il cognome, o chiedi a noi.</p>
+  <section class="place" id="place" aria-live="polite" hidden>
+    <div class="name" id="pname"></div>
+    <div class="nums">
+      <div><small>Tavolo</small><b id="ptav"></b></div><span class="sep"></span><div><small>Posto</small><b id="ppos"></b></div>
     </div>
-    <div class="card" id="card" hidden aria-live="polite">
-      <div class="who" id="who"></div>
-      <div class="where" id="where"></div>
-      <div class="near" id="near"></div>
-    </div>
-  </div>
+    <div class="side" id="pside"></div>
+    <div class="near" id="pnear"></div>
+  </section>
 
-  <div class="mapbox">
-    <svg class="map" id="map" viewBox="0 0 400 700" role="img" aria-label="Pianta dei tavoli: tavolo degli sposi in testa, due tavoli a serpentina"></svg>
-    <div class="tip" id="tip" hidden></div>
-    <div class="legend"><span><i style="background:var(--gold)"></i>il tuo posto</span><span><i style="background:var(--chair)"></i>sedie</span></div>
+  <div class="plan" id="plan">
+    <svg id="map" viewBox="0 0 400 610" role="img" aria-label="Pianta della sala: tavolo degli sposi in testa e due tavoli a serpentina"></svg>
+    <div class="planbar"><span id="plabel">La sala vista dall'alto</span><button class="zoom" id="zoomout" type="button" hidden>Vedi tutta la sala</button></div>
   </div>
-  <p class="note">Nomi di prova: la lista vera si inserisce in fondo al file.</p>
+  <p class="hint">Tocca una sedia per vedere chi ci siede.</p>
+  <p class="foot">Nomi di prova</p>
 </main>
 
 <script>
 {
 // ===== Disposizione =====
-// Ogni tavolo a serpentina ha 40 posti: lato sinistro 1–20 e lato destro 21–40, numerati dalla testa (tavolo degli sposi) verso il fondo.
-const TAVOLI=[{id:1,nome:'Tavolo 1',cx:118},{id:2,nome:'Tavolo 2',cx:282}];
-const PER_LATO=20, Y0=150, Y1=665, AMP=24, ONDE=2.5, OFF=31;
-
-// ===== Invitati (nomi di prova) =====
-// Per la lista vera: un nome per posto, nell'ordine dei posti 1–40 di ogni tavolo.
+// Ogni tavolo a serpentina ha 40 posti: lato sinistro 1–20 e lato destro 21–40, contati dalla testa (tavolo degli sposi) verso il fondo.
+const TAVOLI=[{id:1,cx:116},{id:2,cx:284}];
+const PER_LATO=20,Y0=112,Y1=560,AMP=23,ONDE=2.5,OFF=30,W=400,H=610;
 const NOMI={
  1:['Giulia Rossi','Marco Bianchi','Francesca Romano','Luca Ferrari','Chiara Esposito','Matteo Colombo','Sara Ricci','Alessandro Marino','Martina Greco','Davide Bruno',
     'Elena Gallo','Simone Conti','Valentina De Luca','Andrea Mancini','Federica Costa','Lorenzo Giordano','Alice Rizzo','Niccolò Lombardi','Beatrice Moretti','Tommaso Barbieri',
@@ -120,95 +136,119 @@ const NOMI={
 };
 const SPOSI=['Aurora','Stefano'];
 
-// ===== Geometria =====
+// ===== Pianta =====
 const NS='http://www.w3.org/2000/svg',svg=document.getElementById('map');
-const el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e};
+const el=(n,a,txt)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e};
 const cxAt=(t,y)=>t.cx+AMP*Math.sin((y-Y0)/(Y1-Y0)*ONDE*Math.PI*2);
-function centre(t,n=240){const p=[];for(let i=0;i<=n;i++){const y=Y0+(Y1-Y0)*i/n;p.push([cxAt(t,y),y])}return p}
-function seatsOf(t){ // posti a passo costante lungo il bordo di ogni lato (così sulle curve interne non si ammucchiano)
+function centre(t,n){const p=[];for(let i=0;i<=n;i++){const y=Y0+(Y1-Y0)*i/n;p.push([cxAt(t,y),y])}return p}
+function seatsOf(t){ // passo costante lungo il bordo di ciascun lato
   const p=centre(t,800),out=[];
-  for(const side of [1,-1]){            // 1 = lato sinistro (posti 1–20), -1 = lato destro (21–40)
+  for(const side of [1,-1]){
     const e=p.map((q,i)=>{const a=p[Math.max(0,i-1)],b=p[Math.min(p.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy);
       return [q[0]+side*(-dy/d)*OFF,q[1]+side*(dx/d)*OFF,Math.atan2(dy,dx)*180/Math.PI]});
     const len=[0];for(let i=1;i<e.length;i++)len.push(len[i-1]+Math.hypot(e[i][0]-e[i-1][0],e[i][1]-e[i-1][1]));
     const L=len[len.length-1];
-    for(let k=0;k<PER_LATO;k++){const s=L*(k+.5)/PER_LATO;let i=Math.max(1,len.findIndex(v=>v>=s));out.push({x:e[i][0],y:e[i][1],a:e[i][2],side})}
+    for(let k=0;k<PER_LATO;k++){const s=L*(k+.5)/PER_LATO;const i=Math.max(1,len.findIndex(v=>v>=s));out.push({x:e[i][0],y:e[i][1],a:e[i][2],side})}
   }
   return out;
 }
-const guests=[];
+const guests=[],layer=el('g',{});
+function chair(x,y,a,num,g){
+  const c=el('rect',{x:x-6.5,y:y-6.5,width:13,height:13,rx:4.5,class:'seat',transform:`rotate(${a.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})`});
+  c.dataset.g=guests.length;svg.append(c);svg.append(el('text',{x:x.toFixed(1),y:(y+.3).toFixed(1),class:'num'},num));
+  g.el=c;g.x=x;g.y=y;guests.push(g);
+}
 function draw(){
-  // tavolo degli sposi in testa
-  svg.append(el('rect',{x:150,y:62,width:100,height:20,rx:3,fill:'#faf8f2'}));
-  [[178,'Aurora'],[222,'Stefano']].forEach(([x,n],i)=>{const c=el('circle',{cx:x,cy:50,r:6.5,class:'seat',fill:'var(--chair)'});c.dataset.g=guests.length;svg.append(c);
-    guests.push({nome:n,tav:'Tavolo degli sposi',lato:'',posto:i+1,x,y:50,el:c})});
-  svg.append(Object.assign(el('text',{x:200,y:104,'text-anchor':'middle',fill:'var(--mute)','font-family':'var(--serif)','font-style':'italic','font-size':13}),{textContent:'sposi'}));
+  // tavolo degli sposi
+  svg.append(el('rect',{x:146,y:44,width:108,height:22,rx:3,fill:'#faf8f2'}));
+  svg.append(el('text',{x:200,y:58.5,class:'tname'},'SPOSI'));
+  SPOSI.forEach((n,i)=>chair(178+i*44,31,0,'',{nome:n,tav:'sposi',posto:'',lato:''}));
   for(const t of TAVOLI){
-    const p=centre(t),w=19;
-    // tovaglia: un nastro largo lungo la linea centrale
-    const d='M'+p.map(q=>q.map(v=>v.toFixed(1)).join(' ')).join(' L');
-    svg.append(el('path',{d,fill:'none',stroke:'#faf8f2','stroke-width':w*2,'stroke-linecap':'round','stroke-linejoin':'round'}));
-    svg.append(el('path',{d,fill:'none',stroke:'rgba(93,107,90,.25)','stroke-width':1,'stroke-dasharray':'2 7'}));
-    // fiori a centro tavola
-    for(let k=0;k<6;k++){const y=Y0+30+(Y1-Y0-60)*k/5;svg.append(el('circle',{cx:cxAt(t,y),cy:y,r:4,fill:'#c9b08a',opacity:.9}))}
-    svg.append(Object.assign(el('text',{x:t.cx,y:Y1+28,'text-anchor':'middle',fill:'var(--mute)','font-family':'var(--serif)','font-style':'italic','font-size':14}),{textContent:t.nome}));
-    seatsOf(t).forEach((s,i)=>{
-      const c=el('rect',{x:s.x-6.5,y:s.y-6.5,width:13,height:13,rx:4.5,class:'seat',fill:'var(--chair)',transform:`rotate(${s.a.toFixed(1)} ${s.x.toFixed(1)} ${s.y.toFixed(1)})`});
-      c.dataset.g=guests.length;svg.append(c);
-      guests.push({nome:NOMI[t.id][i]||'',tav:t.nome,lato:s.side>0?'lato sinistro':'lato destro',posto:i+1,x:s.x,y:s.y,el:c,t:t.id,i});
-    });
+    const p=centre(t,240),d='M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' L');
+    svg.append(el('path',{d,fill:'none',stroke:'#faf8f2','stroke-width':38,'stroke-linecap':'round','stroke-linejoin':'round'}));
+    for(let k=0;k<6;k++){const y=Y0+28+(Y1-Y0-56)*k/5;svg.append(el('circle',{cx:cxAt(t,y),cy:y,r:3.6,fill:'#cbb48f'}))}
+    svg.append(el('text',{x:t.cx,y:Y1+36,class:'tname',fill:'#b3bcab',style:'fill:#b3bcab'},'TAVOLO '+t.id));
+    seatsOf(t).forEach((s,i)=>chair(s.x,s.y,s.a,i+1,{nome:NOMI[t.id][i]||'',tav:t.id,posto:i+1,lato:s.side>0?'lato sinistro':'lato destro',t:t.id,i}));
   }
+  svg.append(layer);
 }
 draw();
 
+// ===== Camera: zoom sulla pianta =====
+let vb=[0,0,W,H],anim=0;
+function setVB(b){vb=b;svg.setAttribute('viewBox',b.map(v=>v.toFixed(2)).join(' '))}
+function camTo(b,ms=750){
+  cancelAnimationFrame(anim);const a=vb.slice(),t0=performance.now();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)ms=1;
+  const step=now=>{let k=Math.min(1,(now-t0)/ms);k=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;setVB(a.map((v,i)=>v+(b[i]-v)*k));if(k<1)anim=requestAnimationFrame(step)};
+  anim=requestAnimationFrame(step);
+  document.getElementById('plan').classList.toggle('zoomed',b[2]<W);svg.classList.toggle('zoomed',b[2]<W);
+}
+function focusOn(g){const w=180,h=w*H/W;camTo([Math.min(Math.max(g.x-w/2,0),W-w),Math.min(Math.max(g.y-h/2+18,0),H-h),w,h])}
+
 // ===== Ricerca =====
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u2019']/g,'').toLowerCase().trim();
-const q=document.getElementById('q'),list=document.getElementById('list'),empty=document.getElementById('empty');
-const card=document.getElementById('card'),tip=document.getElementById('tip');
-let ring=null;
-function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function where(g){return g.lato?`<span>${g.tav}</span> · <span>${g.lato}</span> · <span><b>posto ${g.posto}</b></span>`:`<span>${g.tav}</span>`}
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const q=$('q'),drop=$('drop'),clr=$('clr');
+let hits=[],act=0;
+const tavTxt=g=>g.tav==='sposi'?'tavolo degli sposi':`tavolo ${g.tav} · posto ${g.posto}`;
+function mark(name,words){ // evidenzia l'inizio delle parole cercate
+  return name.split(' ').map(p=>{const w=words.find(w=>norm(p).startsWith(w));return w?`<mark>${esc(p.slice(0,w.length))}</mark>${esc(p.slice(w.length))}`:esc(p)}).join(' ');
+}
 function search(){
-  const v=norm(q.value);list.innerHTML='';empty.hidden=true;
-  if(v.length<2)return;
+  const v=norm(q.value);clr.hidden=!q.value;
+  if(v.length<2){closeDrop();return}
   const words=v.split(/\s+/);
-  const hits=guests.filter(g=>g.nome&&words.every(w=>norm(g.nome).split(/\s+/).some(p=>p.startsWith(w))));
-  if(!hits.length){empty.hidden=false;return}
-  if(hits.length===1&&norm(hits[0].nome)===v){pick(hits[0]);return}
-  list.innerHTML=hits.slice(0,8).map(g=>`<li><button data-g="${guests.indexOf(g)}">${esc(g.nome)}<span>${esc(g.tav)}</span></button></li>`).join('');
+  hits=guests.filter(g=>g.nome&&words.every(w=>norm(g.nome).split(/\s+/).some(p=>p.startsWith(w)))).slice(0,8);act=0;
+  drop.innerHTML=hits.length?hits.map((g,i)=>`<li role="option"><button type="button" data-i="${i}" class="${i===0?'act':''}"><span>${mark(g.nome,words)}</span><small>${tavTxt(g)}</small></button></li>`).join('')
+    :'<li class="none">Nessun nome trovato. Prova con il cognome, o chiedi a noi.</li>';
+  drop.hidden=false;q.setAttribute('aria-expanded','true');
 }
-function neighbours(g){
-  if(g.t==null)return 'Vi aspettiamo!';
-  const n=[g.i-1,g.i+1].filter(j=>Math.floor(j/PER_LATO)===Math.floor(g.i/PER_LATO)&&j>=0&&j<PER_LATO*2)
-    .map(j=>NOMI[g.t][j]).filter(Boolean);
-  return n.length?'Accanto a te: '+n.join(' e '):'';
-}
-function pick(g){
-  list.innerHTML='';q.value=g.nome;q.blur();
-  document.getElementById('who').textContent=g.nome;
-  document.getElementById('where').innerHTML=where(g);
-  document.getElementById('near').textContent=neighbours(g);
-  card.hidden=false;card.style.animation='none';card.offsetWidth;card.style.animation='';
-  svg.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));
-  g.el.classList.add('on');
-  if(ring)ring.remove();ring=el('circle',{cx:g.x,cy:g.y,r:9,class:'ring'});svg.append(ring);
-  if(innerWidth<820)setTimeout(()=>svg.scrollIntoView({behavior:'smooth',block:'center'}),250);
-}
+function closeDrop(){drop.hidden=true;drop.innerHTML='';q.setAttribute('aria-expanded','false')}
 q.addEventListener('input',search);
-q.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=list.querySelector('button');if(b)b.click()}});
-list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(guests[+b.dataset.g])});
-
-// tocco su una sedia: chi siede lì
-svg.addEventListener('click',e=>{const s=e.target.closest('.seat');if(!s)return;const g=guests[+s.dataset.g];if(g.nome)pick(g)});
-svg.addEventListener('pointermove',e=>{
-  const s=e.target.closest('.seat');if(!s||e.pointerType!=='mouse'){tip.hidden=true;return}
-  const g=guests[+s.dataset.g],r=s.getBoundingClientRect(),b=svg.parentElement.getBoundingClientRect();
-  tip.textContent=g.nome||'posto libero';tip.style.left=(r.left+r.width/2-b.left)+'px';tip.style.top=(r.top-b.top)+'px';tip.hidden=false;
+q.addEventListener('focus',()=>{if(q.value&&!$('place').hidden)q.select();else search()});
+q.addEventListener('keydown',e=>{
+  if(drop.hidden||!hits.length){if(e.key==='Escape')closeDrop();return}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();act=(act+(e.key==='ArrowDown'?1:hits.length-1))%hits.length;
+    drop.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('act',i===act))}
+  if(e.key==='Enter'){e.preventDefault();pick(hits[act])}
+  if(e.key==='Escape')closeDrop();
 });
-svg.addEventListener('pointerleave',()=>tip.hidden=true);
+drop.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(hits[+b.dataset.i])});
+document.addEventListener('pointerdown',e=>{if(!$('search').contains(e.target))closeDrop()});
+clr.addEventListener('click',()=>{q.value='';reset();q.focus()});
+
+// ===== Risultato =====
+let ring=null,pin=null;
+function clearMarks(){svg.querySelectorAll('.me,.nb').forEach(e=>e.classList.remove('me','nb'));ring&&ring.remove();pin&&pin.remove()}
+function reset(){clearMarks();$('place').hidden=true;$('zoomout').hidden=true;$('plabel').textContent='La sala vista dall\u2019alto';closeDrop();clr.hidden=true;camTo([0,0,W,H])}
+function pick(g){
+  closeDrop();q.value=g.nome;clr.hidden=false;q.blur();clearMarks();
+  $('pname').textContent=g.nome;
+  if(g.tav==='sposi'){$('ptav').textContent='—';$('ppos').textContent='—';$('pside').textContent='tavolo degli sposi';$('pnear').innerHTML='<i>Vi aspettiamo!</i>'}
+  else{
+    $('ptav').textContent=g.tav;$('ppos').textContent=g.posto;$('pside').textContent=g.lato;
+    const nb=[g.i-1,g.i+1].filter(j=>j>=0&&Math.floor(j/PER_LATO)===Math.floor(g.i/PER_LATO)).map(j=>guests.find(x=>x.t===g.t&&x.i===j)).filter(x=>x&&x.nome);
+    nb.forEach(x=>x.el.classList.add('nb'));
+    $('pnear').innerHTML=nb.length?'<i>Accanto a te</i> '+nb.map(x=>esc(x.nome)).join(' <i>e</i> '):'';
+  }
+  const p=$('place');p.hidden=false;p.style.animation='none';p.offsetWidth;p.style.animation='';
+  g.el.classList.add('me');
+  ring=el('circle',{cx:g.x,cy:g.y,r:9,class:'ring'});layer.append(ring);
+  // cartellino con il nome sopra il posto
+  const label=g.nome.split(' ')[0],w=label.length*5.6+16,px=Math.min(Math.max(g.x,w/2+4),W-w/2-4),py=g.y-22;
+  pin=el('g',{class:'pin'});pin.append(el('rect',{x:px-w/2,y:py-9,width:w,height:18,rx:9}),el('text',{x:px,y:py+.5},label));layer.append(pin);
+  $('plabel').textContent=g.tav==='sposi'?'Tavolo degli sposi':`Tavolo ${g.tav} · posto ${g.posto}`;$('zoomout').hidden=false;
+  focusOn(g);
+  if(innerHeight<900||innerWidth<700)setTimeout(()=>{const r=p.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight*.5)p.scrollIntoView({behavior:'smooth',block:'start'})},60);
+}
+$('zoomout').addEventListener('click',()=>{const z=svg.classList.contains('zoomed');if(z){camTo([0,0,W,H]);$('zoomout').textContent='Torna al tuo posto'}else{const g=guests.find(x=>x.el.classList.contains('me'));if(g)focusOn(g);$('zoomout').textContent='Vedi tutta la sala'}});
+svg.addEventListener('click',e=>{const s=e.target.closest('.seat');if(!s)return;const g=guests[+s.dataset.g];if(g.nome){$('zoomout').textContent='Vedi tutta la sala';pick(g)}});
 
 // link diretto con il nome, es. …/tavoli/#giulia-rossi
-const h=decodeURIComponent(location.hash.slice(1)).replace(/-/g,' ');if(h){q.value=h;search()}
+const h=decodeURIComponent(location.hash.slice(1)).replace(/-/g,' ');
+if(h){const g=guests.find(x=>norm(x.nome)===norm(h));if(g)pick(g);else{q.value=h;search()}}
 }
 </script>
 </body>
