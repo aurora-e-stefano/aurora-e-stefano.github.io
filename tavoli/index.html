@@ -102,7 +102,9 @@ body::before{content:"";position:fixed;inset:0;background:radial-gradient(70% 45
 .panel[hidden]{display:none}
 
 .plan{position:relative;border-radius:18px;background:#faf8f2;overflow:hidden;box-shadow:0 18px 30px -20px rgba(0,0,0,.55)}
-.plan svg{display:block;width:100%;aspect-ratio:4/5}
+.plan svg{display:block;width:100%;aspect-ratio:488/610;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.plan svg.zoomed{touch-action:none;cursor:grab}
+.plancap{margin:10px 4px 0;text-align:center;font:400 13px var(--ui);color:var(--mute)}
 .planbtn{position:absolute;right:10px;top:10px;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #d9d5c8;background:rgba(250,248,242,.92);color:var(--pink);font:400 14px var(--ui);cursor:pointer}
 .chair .s{fill:#faf8f2;stroke:#4a5745;stroke-width:.9;transition:fill .35s}
 .chair .b{fill:none;stroke:#4a5745;stroke-width:1.5;stroke-linecap:round}
@@ -195,7 +197,8 @@ svg.i{fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
         </div>
         <div class="panel" id="p1" role="tabpanel" aria-labelledby="t1">
           <div class="plan"><svg id="map" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Pianta della sala con il tuo posto evidenziato"></svg>
-            <button class="planbtn" id="planbtn" type="button">Tutta la sala</button></div>
+            <button class="planbtn" id="planbtn" type="button">Il tuo posto</button></div>
+          <p class="plancap">Due dita per ingrandire · tocca una sedia per vedere chi ci siede</p>
         </div>
         <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden><ul class="people" id="near"></ul></div>
         <div class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden><div id="table"></div></div>
@@ -230,6 +233,7 @@ const NOMI={
     'Cecilia Rossetti','Francesco Caputo','Nicoletta Montanari','Guido Guerra','Teresa Palmieri','Diego Bernardi','Rachele Martino','Ettore Fiore','Vittoria De Rosa','Samuele Ferri']
 };
 const SPOSI=['Aurora','Stefano'];
+const NOME_SALA='la sala';   // il nome del luogo, quando ci sarà
 
 const $=id=>document.getElementById(id);
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u2019']/g,'').toLowerCase().trim();
@@ -303,16 +307,56 @@ function sprig(x,y,r,k){ // ramoscello d'ulivo a centro tavola
 
 // camera della pianta
 let vb=[0,0,MW,MH],raf=0;
-const setVB=b=>{vb=b;svg.setAttribute('viewBox',b.map(v=>v.toFixed(2)).join(' '))};
+const ALL=[-44,0,488,MH];              // tutta la sala, stesse proporzioni del riquadro
+const R=ALL[2]/ALL[3],MINW=110;
+function clampVB(b){
+  let w=Math.min(Math.max(b[2],MINW),ALL[2]),h=w/R;
+  const x=Math.min(Math.max(b[0],ALL[0]),ALL[0]+ALL[2]-w),y=Math.min(Math.max(b[1],ALL[1]),ALL[1]+ALL[3]-h);
+  return[x,y,w,h];
+}
+function setVB(b){vb=clampVB(b);svg.setAttribute('viewBox',vb.map(v=>v.toFixed(2)).join(' '));svg.classList.toggle('zoomed',vb[2]<ALL[2]*.82);syncBtn()}
 function camTo(b,ms=800){
-  cancelAnimationFrame(raf);const a=vb.slice(),t0=performance.now();if(reduce)ms=1;
-  svg.classList.toggle('zoomed',b[2]<MW);
-  const step=n=>{let k=Math.min(1,(n-t0)/ms);k=1-Math.pow(1-k,4);setVB(a.map((v,i)=>v+(b[i]-v)*k));if(k<1)raf=requestAnimationFrame(step)};
+  cancelAnimationFrame(raf);const a=vb.slice(),t=clampVB(b),t0=performance.now();if(reduce)ms=1;
+  const step=n=>{let k=Math.min(1,(n-t0)/ms);k=1-Math.pow(1-k,4);setVB(a.map((v,i)=>v+(t[i]-v)*k));if(k<1)raf=requestAnimationFrame(step)};
   raf=requestAnimationFrame(step);
 }
-const ALL=[-55,0,MW+110,MH];          // tutta la sala in 4:5
-const near=g=>{const w=200,h=250;return[Math.min(Math.max(g.x-w/2,0),MW-w),Math.min(Math.max(g.y-h/2+16,0),MH-h),w,h]};
+const near=g=>{const w=190,h=w/R;return[g.x-w/2,g.y-h/2+16,w,h]};
+function syncBtn(){const b=document.getElementById('planbtn');if(b)b.textContent=svg.classList.contains('zoomed')?`Tutta ${NOME_SALA}`:'Il tuo posto'}
 setVB(ALL);
+
+// ===== Zoom con le dita (e rotella sul computer) =====
+const pts=new Map();let g0=null,moved=0;
+const toUser=(cx,cy)=>{const r=svg.getBoundingClientRect();return[vb[0]+(cx-r.left)/r.width*vb[2],vb[1]+(cy-r.top)/r.height*vb[3]]};
+function startGesture(){
+  const p=[...pts.values()],r=svg.getBoundingClientRect();
+  const mx=p.reduce((a,q)=>a+q.x,0)/p.length,my=p.reduce((a,q)=>a+q.y,0)/p.length;
+  g0={vb:vb.slice(),d:p.length>1?Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y):0,u:toUser(mx,my),r};
+}
+svg.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;
+  if(pts.size===2||(pts.size===1&&svg.classList.contains('zoomed'))){cancelAnimationFrame(raf);startGesture();svg.setPointerCapture(e.pointerId)}
+});
+svg.addEventListener('pointermove',e=>{
+  if(!pts.has(e.pointerId))return;
+  const old=pts.get(e.pointerId);moved+=Math.hypot(e.clientX-old.x,e.clientY-old.y);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(!g0)return;
+  const p=[...pts.values()],mx=p.reduce((a,q)=>a+q.x,0)/p.length,my=p.reduce((a,q)=>a+q.y,0)/p.length,r=g0.r;
+  let w=g0.vb[2];
+  if(p.length>1&&g0.d){w=g0.vb[2]*g0.d/Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}
+  w=Math.min(Math.max(w,MINW),ALL[2]);const h=w/R;
+  // il punto sotto le dita resta sotto le dita
+  setVB([g0.u[0]-(mx-r.left)/r.width*w,g0.u[1]-(my-r.top)/r.height*h,w,h]);
+});
+function endPointer(e){pts.delete(e.pointerId);g0=null;if(pts.size)startGesture()}
+svg.addEventListener('pointerup',endPointer);svg.addEventListener('pointercancel',endPointer);
+svg.addEventListener('wheel',e=>{
+  if(!e.ctrlKey&&!svg.classList.contains('zoomed')&&e.deltaY>0)return; // lascia scorrere la pagina
+  e.preventDefault();cancelAnimationFrame(raf);
+  const u=toUser(e.clientX,e.clientY),r=svg.getBoundingClientRect(),w=Math.min(Math.max(vb[2]*Math.exp(e.deltaY*.0022),MINW),ALL[2]),h=w/R;
+  setVB([u[0]-(e.clientX-r.left)/r.width*w,u[1]-(e.clientY-r.top)/r.height*h,w,h]);
+},{passive:false});
+svg.addEventListener('dblclick',e=>{const u=toUser(e.clientX,e.clientY),z=svg.classList.contains('zoomed');camTo(z?ALL:[u[0]-95,u[1]-95/R,190,190/R])});
 
 // ===== Ricerca =====
 const q=$('q'),res=$('res'),clr=$('clr');
@@ -379,7 +423,7 @@ function fillCard(g){
   $('cname').textContent=g.nome;
   $('cline').innerHTML=g.sposi?'<b>Tavolo degli sposi</b>':`Tavolo <b>${g.t}</b> &nbsp;·&nbsp; Posto <b>${g.posto}</b>`;
 }
-function show(g,{instant=false}={}){
+function show(g,{instant=false,keep=false}={}){
   cur=g;q.blur();
   $('vSearch').hidden=true;$('vFound').hidden=false;
   $('fKick').textContent=g.nome;
@@ -393,8 +437,7 @@ function show(g,{instant=false}={}){
     $('table').innerHTML=part(0,PER_LATO,'Lato sinistro')+part(PER_LATO,PER_LATO*2,'Lato destro');
   }
   selectTab('t1');fillCard(g);marks(g);
-  $('planbtn').textContent='Tutta la sala';
-  if(instant){setVB(near(g));svg.classList.add('zoomed')}else{setVB(ALL);setTimeout(()=>camTo(near(g),1100),350)}
+  if(!keep){cancelAnimationFrame(raf);setVB(ALL)}
   $('app').classList.add('found');
   if(desk.matches)sheet.scrollTop=0;else scrollTo({top:0,behavior:instant?'auto':smooth});
   try{history.replaceState(null,'','#'+slug(g.nome))}catch(e){}
@@ -407,8 +450,8 @@ function back(){
 function selectTab(id){for(const t of document.querySelectorAll('.tab')){const on=t.id===id;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$(t.getAttribute('aria-controls')).hidden=!on}}
 document.querySelector('.tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)selectTab(t.id)});
 document.querySelector('.tabs').addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key))return;const ts=[...document.querySelectorAll('.tab')],i=ts.findIndex(t=>t.getAttribute('aria-selected')==='true'),n=ts[(i+(e.key==='ArrowRight'?1:ts.length-1))%ts.length];selectTab(n.id);n.focus()});
-$('planbtn').addEventListener('click',()=>{const z=svg.classList.contains('zoomed');camTo(z?ALL:near(cur));$('planbtn').textContent=z?'Il tuo posto':'Tutta la sala'});
-svg.addEventListener('click',e=>{const s=e.target.closest('.chair');if(!s)return;const g=guests.find(x=>x.el===s);if(g&&g.nome&&g!==cur)show(g)});
+$('planbtn').addEventListener('click',()=>{camTo(svg.classList.contains('zoomed')||!cur?ALL:near(cur))});
+svg.addEventListener('click',e=>{if(moved>8)return;const s=e.target.closest('.chair');if(!s)return;const g=guests.find(x=>x.el===s);if(g&&g.nome&&g!==cur)show(g,{keep:true})});
 
 // pillola
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>e.classList.remove('on'),1800)}
@@ -420,7 +463,7 @@ $('aShare').addEventListener('click',async()=>{
 });
 $('aMap').addEventListener('click',()=>{
   selectTab('t1');
-  if(cur){camTo(near(cur));$('planbtn').textContent='Tutta la sala'}
+
   $('p1').scrollIntoView({behavior:smooth,block:'center'});
 });
 // la tastiera si apre solo se il campo prende il focus dentro il tocco: prima il focus, poi lo scorrimento
