@@ -217,12 +217,12 @@ svg.i{fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 </div>
 
 <script>
-{
+(async()=>{
 // ===== Disposizione =====
 // Ogni tavolo a serpentina ha 40 posti: lato sinistro 1–20, lato destro 21–40, contati dalla testa (tavolo degli sposi) verso il fondo.
 const TAVOLI=[{id:1,cx:116},{id:2,cx:284}];
 const PER_LATO=20,Y0=112,Y1=560,AMP=23,ONDE=2.5,OFF=30,MW=400,MH=610;
-const NOMI={
+let NOMI={
  1:['Giulia Rossi','Marco Bianchi','Francesca Romano','Luca Ferrari','Chiara Esposito','Matteo Colombo','Sara Ricci','Alessandro Marino','Martina Greco','Davide Bruno',
     'Elena Gallo','Simone Conti','Valentina De Luca','Andrea Mancini','Federica Costa','Lorenzo Giordano','Alice Rizzo','Niccolò Lombardi','Beatrice Moretti','Tommaso Barbieri',
     'Giorgia Fontana','Riccardo Santoro','Ilaria Mariani','Edoardo Rinaldi','Camilla Caruso','Gabriele Ferrara','Anna Galli','Pietro Martini','Sofia Leone','Filippo Longo',
@@ -232,8 +232,12 @@ const NOMI={
     'Agnese Amato','Massimo Silvestri','Veronica Mazza','Claudio Testa','Gaia Grassi','Antonio Pellegrino','Serena Carbone','Mattia Giuliani','Lucia Benedetti','Alberto Barone',
     'Cecilia Rossetti','Francesco Caputo','Nicoletta Montanari','Guido Guerra','Teresa Palmieri','Diego Bernardi','Rachele Martino','Ettore Fiore','Vittoria De Rosa','Samuele Ferri']
 };
-const SPOSI=['Aurora','Stefano'];
-const NOME_SALA='la sala';   // il nome del luogo, quando ci sarà
+let SPOSI=['Aurora','Stefano'];
+let NOME_SALA='la sala';
+let PROVA=true;
+// la disposizione vera arriva da guests.json, gestita dall'area riservata
+try{const r=await fetch('guests.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const d=await r.json();
+  if(d.tavoli)NOMI=d.tavoli;if(d.sposi)SPOSI=d.sposi;if(d.sala)NOME_SALA=d.sala;PROVA=!!d.prova}}catch(e){}
 
 const $=id=>document.getElementById(id);
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u2019']/g,'').toLowerCase().trim();
@@ -474,7 +478,7 @@ $('aClose').addEventListener('click',()=>{back();q.value='';search();q.blur();sc
 const h=decodeURIComponent(location.hash.slice(1));
 if(h){const g=guests.find(x=>x.nome&&slug(x.nome)===slug(h));if(g)show(g,{instant:true})}
 new ResizeObserver(()=>document.documentElement.style.setProperty('--cardH',$('place').offsetHeight+'px')).observe($('place'));
-}
+})();
 </script>
 </body>
 </html>

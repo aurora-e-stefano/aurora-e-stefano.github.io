@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2b3429">
+<title>Area riservata · Aurora &amp; Stefano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lo stesso della pagina degli invitati, ma da lavoro: chiaro, ordinato, niente sorprese.
+   IDEA: il registro dei posti, come un quaderno dei tavoli: un tavolo per scheda, un posto per riga.
+   PICTURE: le righe dei posti sono la cosa principale; il salvataggio vive in una barra in basso.
+   COLOUR and TYPE: verde oliva, carta crema per le righe, oro per selezione e scambio; Cormorant per nomi e titoli, Inter Tight per l'interfaccia.
+   LAYOUT: una colonna da telefono; da 900px i due lati del tavolo affiancati. */
+:root{--bg:#2b3429;--bg2:#36412f;--line:rgba(240,238,228,.14);--ink:#f1efe6;--mute:#b4bba9;--paper:#faf8f2;--pink:#2f3a2b;--pmute:#717b6a;--pline:#e4e0d4;
+  --gold:#c9a23f;--warn:#c96f3a;--display:"Cormorant Garamond",Garamond,Georgia,serif;--ui:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--ui);font-variant-numeric:lining-nums;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(80% 40% at 50% 0,#3f4b3a,transparent 70%)}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{position:relative;max-width:980px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 18px calc(110px + env(safe-area-inset-bottom))}
+
+/* barra */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+.brand{display:flex;align-items:center;gap:10px;font:italic 400 21px/1 var(--display)}
+.brand i{width:24px;height:24px;background:var(--ink);-webkit-mask:url(../../logo.png) center/contain no-repeat;mask:url(../../logo.png) center/contain no-repeat}
+.who{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}
+.who b{color:var(--ink);font-weight:500}
+.btn{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:none;cursor:pointer;font-size:15px;transition:background .15s,border-color .15s}
+.btn:hover{background:rgba(241,239,230,.07)}
+.btn.primary{background:var(--paper);color:var(--pink);border-color:var(--paper);font-weight:500}
+.btn.primary:hover{background:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.small{min-height:36px;padding:0 14px;font-size:14px}
+.link{color:var(--ink);text-underline-offset:3px;text-decoration-color:rgba(241,239,230,.4)}
+
+/* accesso e prima configurazione */
+.gate{max-width:420px;margin:9vh auto 0;text-align:center}
+.gate .mono{width:52px;height:52px;margin:0 auto 14px;background:var(--ink);-webkit-mask:url(../../logo.png) center/contain no-repeat;mask:url(../../logo.png) center/contain no-repeat}
+h1{margin:0;font:300 40px/1.05 var(--display)}
+.lead{margin:8px 0 0;color:var(--mute)}
+form.box{margin-top:26px;text-align:left;display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.in{width:100%;height:52px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:rgba(241,239,230,.06);font-size:17px;outline:none;transition:border-color .2s,background .2s}
+.in:focus{border-color:rgba(241,239,230,.55);background:rgba(241,239,230,.09)}
+.err{margin:0;color:#f0b79a;font-size:14px;min-height:21px}
+.note{margin:18px 0 0;font-size:13px;color:var(--mute);line-height:1.5}
+.steps{text-align:left;margin:20px 0 0;padding-left:20px;color:var(--mute);font-size:14px}
+.steps li{margin:6px 0}
+.steps b{color:var(--ink);font-weight:500}
+
+/* riepilogo */
+.head{margin:26px 0 0;display:grid;gap:6px}
+.head h1{font-size:clamp(34px,8vw,44px)}
+.stats{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mute);font-size:14px}
+.stats b{color:var(--ink);font-weight:500}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 0}
+.search{position:relative;flex:1 1 260px}
+.search svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:18px;height:18px;stroke:var(--mute);fill:none;stroke-width:1.6;pointer-events:none}
+.search .in{height:46px;border-radius:23px;padding-left:42px;font-size:16px}
+
+/* schede */
+.tabs{display:flex;gap:24px;margin:22px 0 0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;position:relative;min-height:46px;padding:0;border:0;background:none;color:var(--mute);cursor:pointer;font-size:16px}
+.tab[aria-selected=true]{color:var(--ink)}
+.tab[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:var(--ink)}
+.tab small{font-size:12px;color:var(--mute);margin-left:4px}
+
+/* righe dei posti */
+.sides{display:grid;gap:22px;margin-top:18px}
+.side h2{margin:0 0 8px;font:500 12px var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between}
+.rows{list-style:none;margin:0;padding:0;background:var(--paper);color:var(--pink);border-radius:14px;overflow:hidden;box-shadow:0 18px 30px -22px rgba(0,0,0,.6)}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;border-bottom:1px solid var(--pline);transition:background .2s}
+.row:last-child{border-bottom:0}
+.row .n{text-align:center;font:italic 400 19px var(--display);color:var(--pmute)}
+.row input{width:100%;height:50px;border:0;background:none;padding:0 6px;font:400 20px var(--display);color:var(--pink);outline:none}
+.row input::placeholder{color:#b7b9ad;font-style:italic}
+.row .acts{display:flex;align-items:center;padding-right:4px}
+.ico{width:40px;height:40px;border:0;border-radius:50%;background:none;display:grid;place-items:center;cursor:pointer;color:var(--pmute)}
+.ico:hover{background:#efece3;color:var(--pink)}
+.ico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.row.changed .n{color:var(--gold);font-weight:600}
+.row.hit{background:#f4eed9}
+.row.pick{background:#efe3bd}
+.swapping .row{cursor:pointer}
+.swapping .row:not(.pick):hover{background:#f4eed9}
+.tag{font:500 11px var(--ui);letter-spacing:.04em;color:#fff;background:var(--warn);border-radius:9px;padding:1px 7px;margin-right:4px;white-space:nowrap}
+
+.panel{margin-top:18px}
+.card{background:var(--paper);color:var(--pink);border-radius:14px;padding:18px;display:grid;gap:14px;box-shadow:0 18px 30px -22px rgba(0,0,0,.6)}
+.card label{color:var(--pmute)}
+.card .in{background:#fff;border-color:var(--pline);color:var(--pink)}
+.card .in:focus{border-color:var(--pmute)}
+.card p{margin:0;font-size:14px;color:var(--pmute)}
+
+/* barra di salvataggio */
+.bar{position:fixed;z-index:10;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));translate:-50% 0;width:min(560px,calc(100% - 24px));display:flex;align-items:center;gap:10px;
+  padding:8px 8px 8px 18px;border-radius:30px;background:#1d241c;box-shadow:0 16px 34px -12px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.05)}
+.bar .msg{flex:1;font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .msg b{color:var(--ink);font-weight:500}
+.banner{position:sticky;top:8px;z-index:9;margin:14px 0 0;padding:12px 14px 12px 18px;border-radius:14px;background:var(--gold);color:#2a2410;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px}
+.banner .btn{flex:none;border-color:rgba(42,36,16,.3)}
+.toast{position:fixed;z-index:11;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));translate:-50% 0;max-width:calc(100% - 32px);padding:10px 16px;border-radius:14px;background:var(--paper);color:var(--pink);font-size:14px;text-align:center;
+  opacity:0;transform:translateY(6px);transition:opacity .25s,transform .3s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+
+dialog{border:0;border-radius:18px;padding:0;background:var(--paper);color:var(--pink);width:min(520px,calc(100% - 24px));box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+dialog::backdrop{background:rgba(20,26,19,.6)}
+.dlg{padding:20px;display:grid;gap:12px}
+.dlg h3{margin:0;font:400 28px/1.1 var(--display)}
+.dlg p{margin:0;font-size:14px;color:var(--pmute)}
+.dlg textarea{width:100%;min-height:260px;border:1px solid var(--pline);border-radius:12px;padding:12px;font:400 18px/1.45 var(--display);color:var(--pink);background:#fff;resize:vertical;outline:none}
+.dlg .row2{display:flex;justify-content:flex-end;gap:10px}
+.dlg .btn{border-color:var(--pline)}
+.dlg .btn.primary{background:var(--pink);color:var(--paper);border-color:var(--pink)}
+
+@media (min-width:900px){.sides{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- prima configurazione -->
+  <section class="gate" id="vSetup" hidden>
+    <div class="mono" aria-hidden="true"></div>
+    <h1>Attiva l'area riservata</h1>
+    <p class="lead">Si fa una volta sola. Serve una chiave di GitHub che permetta di salvare i posti.</p>
+    <ol class="steps">
+      <li>Su GitHub apri <b>Settings → Developer settings → Fine-grained tokens → Generate new token</b>.</li>
+      <li>Come <b>Resource owner</b> scegli <b>aurora-e-stefano</b>, e in <b>Repository access</b> solo <b>aurora-e-stefano.github.io</b>.</li>
+      <li>In <b>Permissions → Contents</b> scegli <b>Read and write</b>. Come scadenza metti una data dopo il matrimonio.</li>
+      <li>Incolla qui la chiave e le tre password.</li>
+    </ol>
+    <form class="box" id="setupForm" autocomplete="off">
+      <label>Chiave GitHub<input class="in" id="sToken" type="password" required spellcheck="false" autocomplete="off"></label>
+      <label>Password di Aurora<input class="in" id="sP1" type="password" required minlength="12" autocomplete="new-password"></label>
+      <label>Password di Stefano<input class="in" id="sP2" type="password" required minlength="12" autocomplete="new-password"></label>
+      <label>Password di Duccio<input class="in" id="sP3" type="password" required minlength="12" autocomplete="new-password"></label>
+      <p class="err" id="sErr" role="alert"></p>
+      <button class="btn primary" id="sBtn" type="submit">Attiva</button>
+    </form>
+    <p class="note">La chiave viene cifrata nel browser con ciascuna password e solo la versione cifrata viene salvata. Senza password non è utilizzabile.</p>
+  </section>
+
+  <!-- accesso -->
+  <section class="gate" id="vLogin" hidden>
+    <div class="mono" aria-hidden="true"></div>
+    <h1>Area riservata</h1>
+    <p class="lead">Gestione dei posti a tavola</p>
+    <form class="box" id="loginForm">
+      <label>Nome utente<input class="in" id="lUser" autocomplete="username" autocapitalize="words" spellcheck="false" required></label>
+      <label>Password<input class="in" id="lPass" type="password" autocomplete="current-password" required></label>
+      <p class="err" id="lErr" role="alert"></p>
+      <button class="btn primary" id="lBtn" type="submit">Entra</button>
+    </form>
+  </section>
+
+  <!-- gestione -->
+  <section id="vApp" hidden>
+    <header class="top">
+      <div class="brand"><i aria-hidden="true"></i>Aurora &amp; Stefano</div>
+      <div class="who">Ciao <b id="me"></b><button class="btn small" id="logout" type="button">Esci</button></div>
+    </header>
+    <div class="head">
+      <h1>Posti a tavola</h1>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="tools">
+      <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="in" id="find" type="search" placeholder="Cerca un invitato" aria-label="Cerca un invitato" autocomplete="off"></div>
+      <a class="btn small link" href="../" target="_blank" rel="noopener" style="display:inline-grid;place-items:center;text-decoration:none">Vedi la pagina degli invitati ↗</a>
+    </div>
+    <div class="banner" id="swapBanner" hidden><span id="swapMsg"></span><button class="btn small" id="swapCancel" type="button">Annulla</button></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="panels"></div>
+  </section>
+</div>
+
+<div class="bar" id="bar" hidden>
+  <div class="msg" id="barMsg"></div>
+  <button class="btn small" id="undo" type="button">Annulla</button>
+  <button class="btn primary small" id="save" type="button">Salva</button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<dialog id="pasteDlg"><form class="dlg" method="dialog" id="pasteForm">
+  <h3 id="pasteTitle">Incolla la lista</h3>
+  <p>Un nome per riga, nell'ordine dei posti: prima il lato sinistro (1–20), poi il destro (21–40). Le righe vuote lasciano il posto libero.</p>
+  <textarea id="pasteText" spellcheck="false"></textarea>
+  <div class="row2"><button class="btn" value="cancel">Annulla</button><button class="btn primary" value="ok" id="pasteOk">Inserisci</button></div>
+</form></dialog>
+
+<script>
+{
+const OWNER='aurora-e-stefano',REPO='aurora-e-stefano.github.io',BRANCH='main';
+const DATA_PATH='tavoli/guests.json',AUTH_PATH='tavoli/gestione/auth.json';
+const UTENTI=['Aurora','Stefano','Duccio'];
+const PER_LATO=20,ITER=600000;
+const $=id=>document.getElementById(id);
+const enc=new TextEncoder(),dec=new TextDecoder();
+const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const utf8b64=s=>{const b=enc.encode(s);let r='';for(let i=0;i<b.length;i+=8192)r+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(r)};
+const b64utf8=s=>dec.decode(unb64(s.replace(/\n/g,'')));
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t,ms=2600){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>e.classList.remove('on'),ms)}
+function view(id){for(const v of ['vSetup','vLogin','vApp'])$(v).hidden=v!==id;$('bar').hidden=id!=='vApp'}
+
+// ===== cifratura della chiave =====
+async function keyFrom(pw,salt){
+  const base=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:ITER,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function seal(secret,pw){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await keyFrom(pw,salt),enc.encode(secret));return{salt:b64(salt),iv:b64(iv),ct:b64(ct)}}
+async function open_(box,pw){const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(box.iv)},await keyFrom(pw,unb64(box.salt)),unb64(box.ct));return dec.decode(pt)}
+
+// ===== GitHub =====
+let TOKEN=null,USER=null;
+async function gh(path,opt={}){
+  const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}${path}`,{...opt,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+(opt.token||TOKEN),'X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});
+  if(!r.ok){const e=new Error('GitHub '+r.status);e.status=r.status;try{e.detail=(await r.json()).message}catch(_){}throw e}
+  return r.status===204?null:r.json();
+}
+const readFile=p=>gh(`/contents/${p}?ref=${BRANCH}&t=${Date.now()}`);
+const writeFile=(p,text,sha,msg,token)=>gh(`/contents/${p}`,{method:'PUT',token,body:JSON.stringify({message:msg,content:utf8b64(text),branch:BRANCH,...(sha?{sha}:{})})});
+
+// ===== avvio =====
+let AUTH=null;
+(async()=>{
+  try{const r=await fetch('auth.json?t='+Date.now(),{cache:'no-store'});if(r.ok)AUTH=await r.json()}catch(e){}
+  const saved=sessionStorage.getItem('as-k'),who=sessionStorage.getItem('as-u');
+  if(AUTH&&saved&&who){TOKEN=saved;USER=who;return enter()}
+  view(AUTH?'vLogin':'vSetup');
+})();
+
+// prima configurazione
+$('setupForm').addEventListener('submit',async e=>{
+  e.preventDefault();const err=$('sErr'),btn=$('sBtn');err.textContent='';
+  const token=$('sToken').value.trim(),pws=[$('sP1').value,$('sP2').value,$('sP3').value];
+  if(new Set(pws).size<3){err.textContent='Le tre password devono essere diverse.';return}
+  btn.disabled=true;btn.textContent='Verifico la chiave…';
+  try{
+    const repo=await gh('',{token});
+    if(!repo.permissions||!repo.permissions.push)throw Object.assign(new Error(),{detail:'La chiave non può scrivere nella repository: controlla il permesso Contents → Read and write.'});
+    btn.textContent='Cifro le password…';
+    const users={};for(let i=0;i<3;i++)users[norm(UTENTI[i])]=await seal(token,pws[i]);
+    let sha;try{sha=(await gh(`/contents/${AUTH_PATH}?ref=${BRANCH}`,{token})).sha}catch(_){}
+    btn.textContent='Salvo…';
+    await writeFile(AUTH_PATH,JSON.stringify({v:1,iter:ITER,users},null,1),sha,'Area riservata: accesso configurato',token);
+    AUTH={v:1,iter:ITER,users};
+    toast('Area riservata attiva. Ora entra con il tuo nome.',4000);view('vLogin');
+  }catch(x){err.textContent=x.detail&&/Bad credentials/i.test(x.detail)?'Chiave non valida.':(x.detail||'Qualcosa non è andato: riprova.')}
+  finally{btn.disabled=false;btn.textContent='Attiva'}
+});
+
+// accesso
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();const err=$('lErr'),btn=$('lBtn');err.textContent='';
+  const u=norm($('lUser').value),box=AUTH&&AUTH.users[u];
+  btn.disabled=true;btn.textContent='Controllo…';
+  try{
+    if(!box)throw 0;
+    TOKEN=await open_(box,$('lPass').value);USER=UTENTI.find(x=>norm(x)===u);
+    sessionStorage.setItem('as-k',TOKEN);sessionStorage.setItem('as-u',USER);
+    $('lPass').value='';await enter();
+  }catch(x){err.textContent='Nome utente o password non corretti.';TOKEN=null}
+  finally{btn.disabled=false;btn.textContent='Entra'}
+});
+$('logout').addEventListener('click',()=>{if(dirty()&&!confirmLeave())return;sessionStorage.clear();TOKEN=USER=null;view('vLogin')});
+function confirmLeave(){return window.confirm?confirm('Ci sono modifiche non salvate. Uscire lo stesso?'):true}
+
+// ===== dati =====
+let DATA=null,ORIG=null,SHA=null,TAB='1',PICK=null;
+async function load(){
+  const f=await readFile(DATA_PATH);SHA=f.sha;DATA=JSON.parse(b64utf8(f.content));
+  for(const k of ['1','2']){DATA.tavoli[k]=Array.from({length:PER_LATO*2},(_,i)=>DATA.tavoli[k]?.[i]||'')}
+  DATA.sposi=DATA.sposi||['Aurora','Stefano'];DATA.sala=DATA.sala||'la sala';
+  ORIG=JSON.stringify(strip(DATA));
+}
+const strip=d=>({sala:d.sala,sposi:d.sposi,tavoli:d.tavoli});
+const dirty=()=>DATA&&JSON.stringify(strip(DATA))!==ORIG;
+async function enter(){
+  view('vApp');$('me').textContent=USER;
+  try{await load()}catch(x){
+    if(x.status===401){sessionStorage.clear();view('vLogin');$('lErr').textContent='La chiave di GitHub non è più valida (forse è scaduta): va rifatta la configurazione.';return}
+    toast('Non riesco a leggere i posti: controlla la connessione.');return}
+  render();
+}
+
+// ===== interfaccia =====
+const tabs=[['1','Tavolo 1'],['2','Tavolo 2'],['s','Sposi e sala']];
+function count(k){return DATA.tavoli[k].filter(n=>n.trim()).length}
+function dupes(){const m=new Map();for(const k of ['1','2'])DATA.tavoli[k].forEach(n=>{const v=norm(n);if(v)m.set(v,(m.get(v)||0)+1)});DATA.sposi.forEach(n=>{const v=norm(n);if(v)m.set(v,(m.get(v)||0)+1)});return m}
+function origAt(k,i){try{return JSON.parse(ORIG).tavoli[k][i]}catch(_){return''}}
+function render(){
+  const tot=count('1')+count('2'),d=dupes(),nd=[...d.values()].filter(v=>v>1).length;
+  $('stats').innerHTML=`<span><b>${tot}</b> su 80 posti assegnati</span>`+
+    (DATA.aggiornato?`<span>Ultimo salvataggio <b>${new Date(DATA.aggiornato).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</b>${DATA.da?' · '+esc(DATA.da):''}</span>`:'<span>Ancora con i nomi di prova</span>')+
+    (nd?`<span style="color:#f0b79a">${nd} ${nd>1?'nomi ripetuti':'nome ripetuto'}</span>`:'');
+  $('tabs').innerHTML=tabs.map(([k,t])=>`<button class="tab" role="tab" data-k="${k}" aria-selected="${k===TAB}">${t}${k!=='s'?`<small>${count(k)}/40</small>`:''}</button>`).join('');
+  const P=$('panels');
+  if(TAB==='s'){
+    P.innerHTML=`<div class="panel"><div class="card">
+      <label>Nome della sala (compare agli invitati, es. "Tutta ${esc(DATA.sala)}")<input class="in" id="fSala" value="${esc(DATA.sala)}"></label>
+      <label>Sposo o sposa 1<input class="in" id="fS1" value="${esc(DATA.sposi[0]||'')}"></label>
+      <label>Sposo o sposa 2<input class="in" id="fS2" value="${esc(DATA.sposi[1]||'')}"></label>
+      <p>Il tavolo degli sposi è in testa alla sala, davanti ai due tavoli a serpentina.</p></div></div>`;
+    $('fSala').oninput=e=>{DATA.sala=e.target.value;bar()};
+    $('fS1').oninput=e=>{DATA.sposi[0]=e.target.value;bar()};
+    $('fS2').oninput=e=>{DATA.sposi[1]=e.target.value;bar()};
+  }else{
+    const k=TAB,q=norm($('find').value);
+    const side=(a,t)=>`<div class="side"><h2><span>${t}</span><button class="btn small" style="color:var(--ink);letter-spacing:0;text-transform:none" type="button" data-paste="${k}">Incolla lista</button></h2><ul class="rows">`+
+      DATA.tavoli[k].slice(a,a+PER_LATO).map((n,j)=>{const i=a+j,v=norm(n),dup=v&&d.get(v)>1,hit=q&&v.includes(q),ch=n!==origAt(k,i);
+        return `<li class="row${ch?' changed':''}${hit?' hit':''}${PICK&&PICK.k===k&&PICK.i===i?' pick':''}" data-k="${k}" data-i="${i}">
+          <span class="n">${i+1}</span><input value="${esc(n)}" placeholder="posto libero" aria-label="Posto ${i+1}" autocomplete="off" autocapitalize="words" spellcheck="false" data-k="${k}" data-i="${i}">
+          <span class="acts">${dup?'<span class="tag">doppio</span>':''}
+          <button class="ico" type="button" data-swap aria-label="Scambia il posto ${i+1}"><svg viewBox="0 0 24 24"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg></button>
+          ${n?`<button class="ico" type="button" data-clear aria-label="Libera il posto ${i+1}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`:''}</span></li>`}).join('')+'</ul></div>';
+    P.innerHTML=`<div class="sides${PICK?' swapping':''}">${side(0,'Lato sinistro · posti 1–20')}${side(PER_LATO,'Lato destro · posti 21–40')}</div>`;
+  }
+  bar();
+}
+function bar(){
+  const n=changes();
+  $('barMsg').innerHTML=n?`<b>${n}</b> da salvare`:'Tutto salvato';
+  $('save').disabled=!n;$('undo').hidden=!n;
+}
+function changes(){if(!DATA)return 0;const o=JSON.parse(ORIG);let n=0;for(const k of ['1','2'])DATA.tavoli[k].forEach((v,i)=>{if(v!==o.tavoli[k][i])n++});
+  if(DATA.sala!==o.sala)n++;DATA.sposi.forEach((v,i)=>{if(v!==o.sposi[i])n++});return n}
+
+$('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;TAB=t.dataset.k;render()});
+$('find').addEventListener('input',()=>{
+  const q=norm($('find').value);
+  if(q.length>=2&&TAB!=='s'&&!DATA.tavoli[TAB].some(n=>norm(n).includes(q))){const o=['1','2'].find(k=>DATA.tavoli[k].some(n=>norm(n).includes(q)));if(o)TAB=o}
+  render();const h=document.querySelector('.row.hit');if(h)h.scrollIntoView({block:'center',behavior:'smooth'});
+});
+$('panels').addEventListener('input',e=>{const t=e.target;if(t.dataset.i==null)return;DATA.tavoli[t.dataset.k][+t.dataset.i]=t.value;
+  t.closest('.row').classList.toggle('changed',t.value!==origAt(t.dataset.k,+t.dataset.i));bar()});
+$('panels').addEventListener('click',e=>{
+  const p=e.target.closest('[data-paste]');if(p)return openPaste(p.dataset.paste);
+  const row=e.target.closest('.row');if(!row)return;const k=row.dataset.k,i=+row.dataset.i;
+  if(e.target.closest('[data-clear]')){DATA.tavoli[k][i]='';render();return}
+  if(e.target.closest('[data-swap]')&&!PICK){PICK={k,i};swapBanner();render();return}
+  if(PICK){ // secondo posto: scambio
+    if(PICK.k===k&&PICK.i===i){PICK=null;swapBanner();render();return}
+    const a=DATA.tavoli[PICK.k][PICK.i];DATA.tavoli[PICK.k][PICK.i]=DATA.tavoli[k][i];DATA.tavoli[k][i]=a;
+    toast(`Scambiati il posto ${PICK.i+1} del tavolo ${PICK.k} e il posto ${i+1} del tavolo ${k}`);PICK=null;swapBanner();render();
+  }
+});
+function swapBanner(){
+  $('swapBanner').hidden=!PICK;if(!PICK)return;const n=DATA.tavoli[PICK.k][PICK.i];
+  $('swapMsg').textContent=`${n?n:'Posto '+(PICK.i+1)}: tocca il posto con cui scambiarlo (anche sull'altro tavolo).`;
+}
+$('swapCancel').addEventListener('click',()=>{PICK=null;swapBanner();render()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&PICK){PICK=null;swapBanner();render()}});
+
+// incolla lista
+let pasteK='1';
+function openPaste(k){pasteK=k;$('pasteTitle').textContent='Incolla la lista · Tavolo '+k;$('pasteText').value=DATA.tavoli[k].join('\n').replace(/\n+$/,'');$('pasteDlg').showModal()}
+$('pasteDlg').addEventListener('close',()=>{
+  if($('pasteDlg').returnValue!=='ok')return;
+  const lines=$('pasteText').value.split(/\r?\n/).map(s=>s.replace(/^\s*\d+[.)\-\s]+/,'').trim());
+  if(lines.length>PER_LATO*2)toast(`Ci sono ${lines.length} righe: ho inserito le prime 40.`,4000);
+  DATA.tavoli[pasteK]=Array.from({length:PER_LATO*2},(_,i)=>lines[i]||'');render();
+});
+
+// salvataggio
+$('undo').addEventListener('click',()=>{const o=JSON.parse(ORIG);DATA.sala=o.sala;DATA.sposi=o.sposi.slice();DATA.tavoli={'1':o.tavoli['1'].slice(),'2':o.tavoli['2'].slice()};PICK=null;swapBanner();render()});
+$('save').addEventListener('click',async()=>{
+  const b=$('save');b.disabled=true;b.textContent='Salvo…';
+  const out={...DATA,tavoli:{'1':DATA.tavoli['1'].map(s=>s.trim()),'2':DATA.tavoli['2'].map(s=>s.trim())},sposi:DATA.sposi.map(s=>s.trim()),sala:DATA.sala.trim()||'la sala',aggiornato:new Date().toISOString(),da:USER,prova:false};
+  try{
+    const r=await writeFile(DATA_PATH,JSON.stringify(out,null,1),SHA,`Tavoli aggiornati da ${USER}`);
+    SHA=r.content.sha;DATA=out;ORIG=JSON.stringify(strip(DATA));render();
+    toast('Salvato. Gli invitati vedranno i nuovi posti tra circa un minuto.',4000);
+  }catch(x){
+    if(x.status===409||x.status===422){toast('Qualcun altro ha salvato nel frattempo: ricarico i posti aggiornati. Rifai le ultime modifiche.',6000);await load();render()}
+    else if(x.status===401){toast('La chiave di GitHub non è più valida: va rifatta la configurazione.',6000)}
+    else toast('Non sono riuscito a salvare: riprova tra poco.',4000);
+  }finally{b.textContent='Salva';bar()}
+});
+addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue=''}});
+}
+</script>
+</body>
+</html>
